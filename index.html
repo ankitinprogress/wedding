@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>Ankit Bhargava &amp; Kajol Shukla • Royal Wedding Invitation (Feb 10–11, 2027)</title>
   <meta name="description" content="You are cordially invited to celebrate the Engagement (Feb 10, 2027) and Grand Wedding (Feb 11, 2027) of Ankit Bhargava & Kajol Shukla." />
 
@@ -66,12 +66,24 @@
       box-sizing: border-box;
     }
 
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       background-color: var(--navy-deep);
       color: var(--cream);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    body.demo-locked {
+      overflow: hidden;
+      height: 100dvh;
     }
 
     /* Custom Scrollbar */
@@ -119,6 +131,7 @@
       z-index: 100;
       perspective: 1800px;
       pointer-events: auto;
+      overflow: hidden;
       transition: visibility 0.1s linear 1.2s;
     }
 
@@ -508,9 +521,105 @@
       0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
       100% { transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.15) rotate(45deg); opacity: 0; }
     }
+
+    /* =========================================
+       9. TEMPORARY DEMO SECRET LOCK OVERLAY
+       ========================================= */
+    #demoLockOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at top, #182954 0%, #0B132B 65%, #060B1A 100%);
+      transition: opacity 0.6s ease, visibility 0.6s ease, transform 0.6s ease;
+    }
+
+    #demoLockOverlay.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.04);
+    }
+
+    .shake-error {
+      animation: shakeError 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes shakeError {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(5px); }
+      30%, 50%, 70% { transform: translateX(-7px); }
+      40%, 60% { transform: translateX(7px); }
+    }
+
+    /* Mobile Safe-Area Dock Spacing */
+    .mobile-dock {
+      bottom: max(0.85rem, env(safe-area-inset-bottom));
+    }
   </style>
 </head>
-<body class="relative selection:bg-crimson-800 selection:text-gold-300">
+<body class="relative selection:bg-crimson-800 selection:text-gold-300 demo-locked">
+
+  <!-- =========================================================
+       0. TEMPORARY DEMO SECRET LOCK SCREEN (Private Preview)
+       ========================================================= -->
+  <div
+    id="demoLockOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Private Demo Lock"
+    class="flex items-center justify-center p-4"
+  >
+    <div
+      id="demoLockCard"
+      class="w-full max-w-sm rounded-3xl bg-navy-900/95 border border-gold-400/50 p-6 sm:p-8 text-center shadow-[0_25px_70px_rgba(0,0,0,0.75)] backdrop-blur-xl"
+    >
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-gold-400/25 to-crimson-800/40 border border-gold-400/60 flex items-center justify-center text-gold-400 text-2xl shadow-[0_0_25px_rgba(212,175,55,0.3)]">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+      <p class="text-[10px] uppercase tracking-[0.32em] text-gold-400 font-bold mb-1.5">
+        Private Preview Mode
+      </p>
+      <h2 class="font-royal text-2xl gold-shimmer font-bold mb-2">
+        Invitation Locked
+      </h2>
+      <p class="text-xs sm:text-sm text-gold-300/80 mb-6 leading-relaxed">
+        This royal wedding invitation is currently in private demo mode. Enter the secret passcode to unlock.
+      </p>
+
+      <form id="demoLockForm" class="space-y-3.5" autocomplete="off">
+        <div class="relative">
+          <input
+            id="secretPassInput"
+            type="password"
+            inputmode="text"
+            required
+            placeholder="Enter Secret Passcode"
+            class="w-full px-4 py-3.5 pr-11 rounded-xl bg-navy-950/95 border border-gold-500/45 text-gold-300 text-center text-base tracking-[0.2em] font-semibold placeholder:tracking-normal placeholder:font-normal placeholder:text-gold-300/40 focus:outline-none focus:border-gold-400"
+          />
+          <button
+            id="togglePassVisibility"
+            type="button"
+            aria-label="Show or hide passcode"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-gold-400/75 hover:text-gold-300 p-1.5"
+          >
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+
+        <p id="lockErrorMsg" class="hidden text-xs text-red-400 font-medium">
+          Incorrect secret passcode. Please try again.
+        </p>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-crimson-800 via-crimson-700 to-crimson-800 border border-gold-400/70 text-gold-300 font-bold text-xs uppercase tracking-[0.22em] shadow-[0_0_25px_rgba(212,175,55,0.3)] hover:brightness-110 active:scale-95 transition"
+        >
+          <i class="fa-solid fa-key mr-2 text-gold-400"></i>Unlock Invitation
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- Optional Custom MP3 Hook: Uncomment below and place music.mp3 in the same folder to use your own track -->
   <!-- <audio id="custom-music" src="music.mp3" loop preload="auto"></audio> -->
@@ -603,7 +712,7 @@
     <!-- =======================================================
          2. TRADITIONAL INDIAN HERO REVEAL
          ======================================================= -->
-    <section class="relative max-w-4xl mx-auto px-4 pt-6 sm:pt-10 pb-12 text-center overflow-hidden">
+    <section class="relative w-full max-w-4xl mx-auto px-4 pt-14 sm:pt-10 pb-12 text-center overflow-hidden">
       <!-- Swaying Marigold & Mango-Leaf Toran -->
       <div class="toran-sway w-full max-w-2xl mx-auto mb-5 opacity-95 pointer-events-none select-none" aria-hidden="true">
         <svg viewBox="0 0 600 58" class="w-full h-auto drop-shadow-[0_6px_14px_rgba(212,175,55,0.35)]">
@@ -640,10 +749,24 @@
         </div>
       </div>
 
+      <!-- Grand Royal AK Monogram Reveal -->
+      <div class="hero-stagger my-3 sm:my-5 flex flex-col items-center justify-center" data-delay="120">
+        <div class="relative inline-flex items-center justify-center px-8 py-3 sm:px-12 sm:py-4 rounded-full bg-gradient-to-b from-navy-800/80 via-navy-900/90 to-navy-950/80 border border-gold-400/55 shadow-[0_0_45px_rgba(212,175,55,0.28)]">
+          <span class="text-gold-400/80 text-xl sm:text-2xl mr-3 sm:mr-5 select-none">✦</span>
+          <span class="font-royal text-6xl sm:text-8xl font-black gold-shimmer tracking-[0.12em] leading-none drop-shadow-[0_6px_18px_rgba(212,175,55,0.35)]">
+            AK
+          </span>
+          <span class="text-gold-400/80 text-xl sm:text-2xl ml-3 sm:ml-5 select-none">✦</span>
+        </div>
+        <p class="mt-2.5 text-[10px] sm:text-xs uppercase tracking-[0.38em] text-gold-400/85 font-semibold">
+          Feb 10–11, 2027 • Royal Union
+        </p>
+      </div>
+
       <!-- Centerpiece Mughal Arch Portrait with Rotating Mandala Backdrop -->
       <div class="relative flex items-center justify-center my-4 hero-stagger" data-delay="180">
         <!-- Rotating Sacred Mandala -->
-        <svg viewBox="0 0 400 400" class="mandala-spin absolute w-[320px] sm:w-[440px] h-[320px] sm:h-[440px] opacity-20 pointer-events-none select-none" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="mandala-spin absolute w-[min(86vw,320px)] h-[min(86vw,320px)] sm:w-[440px] sm:h-[440px] opacity-20 pointer-events-none select-none" aria-hidden="true">
           <circle cx="200" cy="200" r="185" fill="none" stroke="#D4AF37" stroke-width="1.2" stroke-dasharray="6 6" />
           <circle cx="200" cy="200" r="155" fill="none" stroke="#F3D58D" stroke-width="1" />
           <circle cx="200" cy="200" r="120" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="3 8" />
@@ -654,7 +777,7 @@
         </svg>
 
         <!-- 3D Tilt Arch Card -->
-        <div class="arch-stage w-full max-w-[300px] sm:max-w-[345px] relative z-10">
+        <div class="arch-stage w-full max-w-[min(82vw,300px)] sm:max-w-[345px] relative z-10">
           <div id="tiltArch" class="arch-card">
             <!-- Twinkling Fairy Lights -->
             <span class="fairy-dot" style="top: 8%; left: 26%; animation-delay: 0s;"></span>
@@ -678,12 +801,12 @@
       </div>
 
       <!-- Couple Full Names & Parents' Names -->
-      <div class="mt-8 hero-stagger" data-delay="320">
-        <p class="text-xs uppercase tracking-[0.32em] text-gold-400 font-semibold mb-3">
+      <div class="mt-8 hero-stagger px-1" data-delay="320">
+        <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] sm:tracking-[0.32em] text-gold-400 font-semibold mb-3">
           Together With Their Families
         </p>
 
-        <h2 class="font-royal text-3xl sm:text-5xl gold-shimmer font-bold tracking-wide leading-tight">
+        <h2 class="font-royal text-2xl sm:text-5xl gold-shimmer font-bold tracking-wide leading-tight break-words">
           Ankit Bhargava
         </h2>
         <p class="text-xs sm:text-sm text-gold-300/80 mt-1">
@@ -696,7 +819,7 @@
           <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-gold-400"></span>
         </div>
 
-        <h2 class="font-royal text-3xl sm:text-5xl gold-shimmer font-bold tracking-wide leading-tight">
+        <h2 class="font-royal text-2xl sm:text-5xl gold-shimmer font-bold tracking-wide leading-tight break-words">
           Kajol Shukla
         </h2>
         <p class="text-xs sm:text-sm text-gold-300/80 mt-1">
@@ -1040,55 +1163,8 @@
             </div>
           </div>
 
-          <div class="space-y-3.5">
-            <!-- Ajai Bhargava -->
-            <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-navy-950/65 border border-gold-500/25">
-              <div>
-                <p class="text-sm font-semibold text-gold-300">Ajai Bhargava</p>
-                <p class="text-xs text-gold-400/85">+91 84484 50417</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <a href="tel:+918448450417" aria-label="Call Ajai Bhargava" class="w-9 h-9 rounded-xl bg-gold-500/20 border border-gold-500/40 text-gold-300 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition">
-                  <i class="fa-solid fa-phone text-xs"></i>
-                </a>
-                <a href="https://wa.me/918448450417" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Ajai Bhargava" class="w-9 h-9 rounded-xl bg-[#25D366]/20 border border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366] hover:text-navy-950 flex items-center justify-center transition">
-                  <i class="fa-brands fa-whatsapp text-sm"></i>
-                </a>
-              </div>
-            </div>
-
-            <!-- Neha Bhargava -->
-            <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-navy-950/65 border border-gold-500/25">
-              <div>
-                <p class="text-sm font-semibold text-gold-300">Neha Bhargava</p>
-                <p class="text-xs text-gold-400/85">+91 80191 21089</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <a href="tel:+918019121089" aria-label="Call Neha Bhargava" class="w-9 h-9 rounded-xl bg-gold-500/20 border border-gold-500/40 text-gold-300 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition">
-                  <i class="fa-solid fa-phone text-xs"></i>
-                </a>
-                <a href="https://wa.me/918019121089" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Neha Bhargava" class="w-9 h-9 rounded-xl bg-[#25D366]/20 border border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366] hover:text-navy-950 flex items-center justify-center transition">
-                  <i class="fa-brands fa-whatsapp text-sm"></i>
-                </a>
-              </div>
-            </div>
-
-            <!-- Ankit Bhargava (Groom) -->
-            <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-navy-950/65 border border-gold-400/45">
-              <div>
-                <p class="text-sm font-semibold text-gold-300">Ankit Bhargava <span class="text-[10px] uppercase tracking-wider text-gold-400 ml-1">(Groom)</span></p>
-                <p class="text-xs text-gold-400/85">+91 85200 67572</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <a href="tel:+918520067572" aria-label="Call Ankit Bhargava" class="w-9 h-9 rounded-xl bg-gold-500/20 border border-gold-500/40 text-gold-300 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition">
-                  <i class="fa-solid fa-phone text-xs"></i>
-                </a>
-                <a href="https://wa.me/918520067572" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Ankit Bhargava" class="w-9 h-9 rounded-xl bg-[#25D366]/20 border border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366] hover:text-navy-950 flex items-center justify-center transition">
-                  <i class="fa-brands fa-whatsapp text-sm"></i>
-                </a>
-              </div>
-            </div>
-          </div>
+          <!-- Dynamically rendered from SITE_CONFIG.groomContacts -->
+          <div id="groomContactsList" class="space-y-3.5"></div>
         </div>
 
         <!-- Bride's Side Contacts -->
@@ -1104,23 +1180,8 @@
               </div>
             </div>
 
-            <div class="space-y-3.5">
-              <!-- Durga Prasad Shukla -->
-              <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-navy-950/65 border border-gold-500/25">
-                <div>
-                  <p class="text-sm font-semibold text-gold-300">Durga Prasad Shukla</p>
-                  <p class="text-xs text-gold-400/85">+91 99490 24961</p>
-                </div>
-                <div class="flex items-center gap-2">
-                  <a href="tel:+919949024961" aria-label="Call Durga Prasad Shukla" class="w-9 h-9 rounded-xl bg-gold-500/20 border border-gold-500/40 text-gold-300 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition">
-                    <i class="fa-solid fa-phone text-xs"></i>
-                  </a>
-                  <a href="https://wa.me/919949024961" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Durga Prasad Shukla" class="w-9 h-9 rounded-xl bg-[#25D366]/20 border border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366] hover:text-navy-950 flex items-center justify-center transition">
-                    <i class="fa-brands fa-whatsapp text-sm"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
+            <!-- Dynamically rendered from SITE_CONFIG.brideContacts -->
+            <div id="brideContactsList" class="space-y-3.5"></div>
           </div>
 
           <div class="mt-6 p-4 rounded-2xl bg-crimson-900/35 border border-gold-500/25 text-center">
@@ -1150,8 +1211,113 @@
         <i class="fa-solid fa-paper-plane text-gold-400"></i>
         <span>Confirm Your Presence (RSVP)</span>
       </button>
+
+      <!-- Subtle Host Settings Trigger (for editing contacts, demo mode & passcode) -->
+      <div class="mt-7">
+        <button
+          type="button"
+          onclick="openSettingsModal()"
+          class="inline-flex items-center gap-1.5 text-[11px] text-gold-300/45 hover:text-gold-400 transition"
+        >
+          <i class="fa-solid fa-sliders"></i>
+          <span>Host Settings (Contacts &amp; Demo Lock)</span>
+        </button>
+      </div>
     </footer>
   </main>
+
+  <!-- =========================================================
+       HOST SETTINGS MODAL (Edit Contacts, Demo Lock & Password)
+       ========================================================= -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-[118] items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-label="Host Settings">
+    <div onclick="closeSettingsModal()" class="absolute inset-0 bg-navy-950/85 backdrop-blur-sm"></div>
+
+    <div class="relative z-10 w-full max-w-lg max-h-[88dvh] overflow-y-auto rounded-3xl bg-gradient-to-b from-navy-800 to-navy-950 border border-gold-400/50 p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-gold-500/25">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.28em] text-gold-400 font-bold">Easy Configuration</p>
+          <h4 class="font-royal text-xl gold-shimmer font-bold">Host Settings</h4>
+        </div>
+        <button type="button" onclick="closeSettingsModal()" aria-label="Close Host Settings" class="w-9 h-9 rounded-full bg-navy-900 border border-gold-500/35 text-gold-300 hover:bg-crimson-800 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-5 text-left">
+        <!-- Demo Mode & Passcode Controls -->
+        <div class="p-4 rounded-2xl bg-navy-950/75 border border-gold-500/30 space-y-3.5">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-semibold text-gold-300">Demo Mode Lock</p>
+              <p class="text-[11px] text-gold-300/65">Require secret passcode before viewing invitation</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input id="cfgDemoEnabled" type="checkbox" class="sr-only peer" />
+              <div class="w-11 h-6 bg-navy-800 border border-gold-500/40 rounded-full peer peer-checked:bg-gold-500 after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-gold-300 peer-checked:after:bg-navy-950 after:rounded-full after:h-[18px] after:w-[18px] after:transition-all peer-checked:after:translate-x-5"></div>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="cfgDynamicPrefix" class="block text-[11px] uppercase tracking-wider text-gold-400 font-semibold mb-1">Dynamic Time Prefix (+ HHMM)</label>
+              <input id="cfgDynamicPrefix" type="text" placeholder="e.g., AK2027" class="w-full px-3 py-2.5 rounded-xl bg-navy-900 border border-gold-500/35 text-gold-300 text-xs font-semibold focus:outline-none focus:border-gold-400" />
+            </div>
+            <div>
+              <label for="cfgPasscode" class="block text-[11px] uppercase tracking-wider text-gold-400 font-semibold mb-1">Static Passcodes (comma-separated)</label>
+              <input id="cfgPasscode" type="text" placeholder="e.g., chutanki" class="w-full px-3 py-2.5 rounded-xl bg-navy-900 border border-gold-500/35 text-gold-300 text-xs font-semibold focus:outline-none focus:border-gold-400" />
+            </div>
+          </div>
+
+          <div>
+            <label for="cfgRsvpPhone" class="block text-[11px] uppercase tracking-wider text-gold-400 font-semibold mb-1">RSVP WhatsApp (10 digits)</label>
+            <input id="cfgRsvpPhone" type="tel" placeholder="8520067572" class="w-full px-3 py-2.5 rounded-xl bg-navy-900 border border-gold-500/35 text-gold-300 text-xs font-semibold focus:outline-none focus:border-gold-400" />
+          </div>
+        </div>
+
+        <!-- Groom's Side Contacts Editor -->
+        <div class="p-4 rounded-2xl bg-navy-950/75 border border-gold-500/30 space-y-3">
+          <div class="flex items-center justify-between">
+            <p class="text-xs uppercase tracking-wider text-gold-400 font-bold">Groom's Side Contacts</p>
+            <button type="button" onclick="addContactRow('groom')" class="px-2.5 py-1 rounded-lg bg-gold-500/20 border border-gold-400/50 text-gold-300 text-[11px] font-semibold hover:bg-gold-500 hover:text-navy-950 transition">
+              + Add Contact
+            </button>
+          </div>
+          <div id="editGroomList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Bride's Side Contacts Editor -->
+        <div class="p-4 rounded-2xl bg-navy-950/75 border border-gold-500/30 space-y-3">
+          <div class="flex items-center justify-between">
+            <p class="text-xs uppercase tracking-wider text-gold-400 font-bold">Bride's Side Contacts</p>
+            <button type="button" onclick="addContactRow('bride')" class="px-2.5 py-1 rounded-lg bg-gold-500/20 border border-gold-400/50 text-gold-300 text-[11px] font-semibold hover:bg-gold-500 hover:text-navy-950 transition">
+              + Add Contact
+            </button>
+          </div>
+          <div id="editBrideList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Save & Export Buttons -->
+        <div class="space-y-2.5 pt-1">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" onclick="saveSettingsFromModal()" class="py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-navy-950 font-bold text-xs uppercase tracking-wider hover:brightness-110 active:scale-95 transition">
+              Save &amp; Apply Live
+            </button>
+            <button type="button" onclick="copyConfigForDeployment()" class="py-3 px-4 rounded-xl bg-crimson-800/90 border border-gold-400/60 text-gold-300 font-bold text-xs uppercase tracking-wider hover:bg-crimson-700 active:scale-95 transition">
+              <i class="fa-regular fa-copy mr-1.5"></i>Copy Config Code
+            </button>
+          </div>
+          <p class="text-[11px] text-gold-300/65 leading-relaxed text-center">
+            Tip: <strong>Save &amp; Apply Live</strong> previews changes on this device. To make changes permanent for all guests on free hosting, click <strong>Copy Config Code</strong> and replace <code class="text-gold-400">SITE_CONFIG</code> in <code class="text-gold-400">index.html</code>.
+          </p>
+          <div class="text-center">
+            <button type="button" onclick="resetSettingsToDefault()" class="text-[11px] text-gold-400/75 underline hover:text-gold-300">
+              Reset to Default File Settings
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- =========================================================
        SLIDING RSVP DRAWER MODAL
@@ -1223,28 +1389,28 @@
   <!-- =========================================================
        FLOATING BOTTOM NAVIGATION DOCK
        ========================================================= -->
-  <nav aria-label="Wedding navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-md rounded-full bg-navy-900/92 border border-gold-400/45 backdrop-blur-xl shadow-[0_12px_35px_rgba(0,0,0,0.65)] px-3 py-2 flex items-center justify-around">
-    <a href="#top" class="flex flex-col items-center gap-0.5 text-[10px] text-gold-300/80 hover:text-gold-400 transition px-2 py-1">
+  <nav aria-label="Wedding navigation" class="mobile-dock fixed left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-md rounded-full bg-navy-900/92 border border-gold-400/45 backdrop-blur-xl shadow-[0_12px_35px_rgba(0,0,0,0.65)] px-2 sm:px-3 py-2 flex items-center justify-between sm:justify-around">
+    <a href="#top" class="flex flex-col items-center gap-0.5 text-[10px] text-gold-300/80 hover:text-gold-400 transition px-1.5 sm:px-2 py-1">
       <i class="fa-solid fa-house text-sm"></i>
       <span>Home</span>
     </a>
-    <a href="#countdown" class="flex flex-col items-center gap-0.5 text-[10px] text-gold-300/80 hover:text-gold-400 transition px-2 py-1">
+    <a href="#countdown" class="flex flex-col items-center gap-0.5 text-[10px] text-gold-300/80 hover:text-gold-400 transition px-1.5 sm:px-2 py-1">
       <i class="fa-regular fa-clock text-sm"></i>
       <span>Timer</span>
     </a>
-    <a href="#events" class="flex flex-col items-center gap-0.5 text-[10px] text-gold-300/80 hover:text-gold-400 transition px-2 py-1">
+    <a href="#events" class="flex flex-col items-center gap-0.5 text-[10px] text-gold-300/80 hover:text-gold-400 transition px-1.5 sm:px-2 py-1">
       <i class="fa-regular fa-calendar-check text-sm"></i>
       <span>Events</span>
     </a>
-    <a href="#contacts" class="flex flex-col items-center gap-0.5 text-[10px] text-gold-300/80 hover:text-gold-400 transition px-2 py-1">
+    <a href="#contacts" class="flex flex-col items-center gap-0.5 text-[10px] text-gold-300/80 hover:text-gold-400 transition px-1.5 sm:px-2 py-1">
       <i class="fa-solid fa-phone text-sm"></i>
       <span>Contact</span>
     </a>
-    <button type="button" onclick="closeAndReplayCurtain()" class="flex flex-col items-center gap-0.5 text-[10px] text-gold-300/80 hover:text-gold-400 transition px-2 py-1">
+    <button type="button" onclick="closeAndReplayCurtain()" class="flex flex-col items-center gap-0.5 text-[10px] text-gold-300/80 hover:text-gold-400 transition px-1.5 sm:px-2 py-1">
       <i class="fa-solid fa-door-closed text-sm"></i>
       <span>Replay</span>
     </button>
-    <button type="button" onclick="openRsvpModal()" class="px-3.5 py-2 rounded-full bg-gradient-to-r from-crimson-800 to-crimson-700 border border-gold-400/60 text-gold-300 text-[11px] font-bold uppercase tracking-wider hover:brightness-110 active:scale-95 transition">
+    <button type="button" onclick="openRsvpModal()" class="px-3 sm:px-3.5 py-2 rounded-full bg-gradient-to-r from-crimson-800 to-crimson-700 border border-gold-400/60 text-gold-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider hover:brightness-110 active:scale-95 transition shrink-0">
       RSVP
     </button>
   </nav>
@@ -1265,6 +1431,356 @@
        JAVASCRIPT: ANIMATIONS, AUDIO, COUNTDOWN, CANVAS & UX
        ========================================================= -->
   <script>
+    /* =========================================================
+       0. EASY EDITABLE CONFIGURATION (Edit Here Before Deploying)
+       ========================================================= */
+    const SITE_CONFIG = {
+      // Set to false to DISABLE demo lock when going live for all guests
+      demoLockEnabled: true,
+
+      // Dynamic time-based password prefix: appends current 24-hour HHMM (e.g., at 14:37 -> AK20271437)
+      dynamicTimePasswordPrefix: 'AK2027',
+
+      // Static backup secret demo passwords (case-insensitive)
+      demoSecretCodes: ['chutanki'],
+
+      // 10-digit WhatsApp number (without +91) where RSVP confirmations are sent
+      rsvpWhatsappNumber: '8520067572',
+
+      // Groom's Side Contacts (add, edit, or remove entries as needed)
+      groomContacts: [
+        { name: 'Ajai Bhargava', phone: '8448450417', tag: '' },
+        { name: 'Neha Bhargava', phone: '8019121089', tag: '' },
+        { name: 'Ankit Bhargava', phone: '8520067572', tag: 'Groom' },
+      ],
+
+      // Bride's Side Contacts (add, edit, or remove entries as needed)
+      brideContacts: [
+        { name: 'Durga Prasad Shukla', phone: '9949024961', tag: '' },
+      ],
+    };
+
+    const CONFIG_STORAGE_KEY = 'ak_wedding_config_v2';
+
+    function loadActiveConfig() {
+      try {
+        const saved = localStorage.getItem(CONFIG_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            demoLockEnabled: typeof parsed.demoLockEnabled === 'boolean' ? parsed.demoLockEnabled : SITE_CONFIG.demoLockEnabled,
+            dynamicTimePasswordPrefix: typeof parsed.dynamicTimePasswordPrefix === 'string'
+              ? parsed.dynamicTimePasswordPrefix
+              : SITE_CONFIG.dynamicTimePasswordPrefix,
+            demoSecretCodes: Array.isArray(parsed.demoSecretCodes)
+              ? parsed.demoSecretCodes
+              : SITE_CONFIG.demoSecretCodes,
+            rsvpWhatsappNumber: parsed.rsvpWhatsappNumber || SITE_CONFIG.rsvpWhatsappNumber,
+            groomContacts: Array.isArray(parsed.groomContacts) ? parsed.groomContacts : SITE_CONFIG.groomContacts,
+            brideContacts: Array.isArray(parsed.brideContacts) ? parsed.brideContacts : SITE_CONFIG.brideContacts,
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(SITE_CONFIG));
+    }
+
+    function getDynamicTimePasscode() {
+      const prefix = String(
+        activeConfig.dynamicTimePasswordPrefix !== undefined
+          ? activeConfig.dynamicTimePasswordPrefix
+          : SITE_CONFIG.dynamicTimePasswordPrefix
+      ).trim().toUpperCase();
+      if (!prefix) return '';
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      return `${prefix}${hh}${mm}`;
+    }
+
+    let activeConfig = loadActiveConfig();
+    let isDemoUnlocked = false;
+
+    /* Helper: Format 10-digit Indian phone nicely */
+    function cleanPhoneDigits(raw) {
+      const digits = String(raw || '').replace(/\D/g, '');
+      return digits.length > 10 && digits.startsWith('91') ? digits.slice(-10) : digits;
+    }
+
+    function formatDisplayPhone(raw) {
+      const d = cleanPhoneDigits(raw);
+      if (d.length === 10) return `+91 ${d.slice(0, 5)} ${d.slice(5)}`;
+      return raw || '';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* Render Groom & Bride Contacts dynamically from activeConfig */
+    function renderContacts() {
+      const renderList = (containerId, contacts) => {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        if (!contacts || contacts.length === 0) {
+          container.innerHTML = '<p class="text-xs text-gold-300/60 italic text-center py-3">No contacts added yet.</p>';
+          return;
+        }
+
+        container.innerHTML = contacts
+          .map((c) => {
+            const digits = cleanPhoneDigits(c.phone);
+            const displayPhone = formatDisplayPhone(c.phone);
+            const isHighlighted = Boolean(c.tag);
+            const borderClass = isHighlighted ? 'border-gold-400/45' : 'border-gold-500/25';
+            const tagHtml = c.tag
+              ? `<span class="text-[10px] uppercase tracking-wider text-gold-400 ml-1">(${escapeHtml(c.tag)})</span>`
+              : '';
+
+            return `
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-navy-950/65 border ${borderClass}">
+                <div>
+                  <p class="text-sm font-semibold text-gold-300">${escapeHtml(c.name)}${tagHtml}</p>
+                  <p class="text-xs text-gold-400/85">${escapeHtml(displayPhone)}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <a href="tel:+91${digits}" aria-label="Call ${escapeHtml(c.name)}" class="w-9 h-9 rounded-xl bg-gold-500/20 border border-gold-500/40 text-gold-300 hover:bg-gold-500 hover:text-navy-950 flex items-center justify-center transition">
+                    <i class="fa-solid fa-phone text-xs"></i>
+                  </a>
+                  <a href="https://wa.me/91${digits}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ${escapeHtml(c.name)}" class="w-9 h-9 rounded-xl bg-[#25D366]/20 border border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366] hover:text-navy-950 flex items-center justify-center transition">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                  </a>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      };
+
+      renderList('groomContactsList', activeConfig.groomContacts);
+      renderList('brideContactsList', activeConfig.brideContacts);
+    }
+
+    renderContacts();
+
+    /* =========================================================
+       0B. TEMPORARY DEMO SECRET LOCK LOGIC
+       ========================================================= */
+    const demoLockOverlay = document.getElementById('demoLockOverlay');
+    const demoLockCard = document.getElementById('demoLockCard');
+    const demoLockForm = document.getElementById('demoLockForm');
+    const secretPassInput = document.getElementById('secretPassInput');
+    const lockErrorMsg = document.getElementById('lockErrorMsg');
+    const togglePassVisibility = document.getElementById('togglePassVisibility');
+
+    function unlockDemo(silent = false) {
+      isDemoUnlocked = true;
+      document.body.classList.remove('demo-locked');
+      if (demoLockOverlay) demoLockOverlay.classList.add('unlocked');
+      try {
+        sessionStorage.setItem('ak_demo_unlocked', '1');
+      } catch (e) {}
+      if (!silent) {
+        showToast('Access granted! Welcome to the Royal Preview ✨');
+      }
+    }
+
+    function applyDemoLockState() {
+      if (!activeConfig.demoLockEnabled) {
+        unlockDemo(true);
+        return;
+      }
+      let alreadyUnlocked = false;
+      try {
+        alreadyUnlocked = sessionStorage.getItem('ak_demo_unlocked') === '1';
+      } catch (e) {}
+
+      if (alreadyUnlocked) {
+        unlockDemo(true);
+      } else {
+        isDemoUnlocked = false;
+        document.body.classList.add('demo-locked');
+        if (demoLockOverlay) demoLockOverlay.classList.remove('unlocked');
+      }
+    }
+
+    applyDemoLockState();
+
+    if (togglePassVisibility && secretPassInput) {
+      togglePassVisibility.addEventListener('click', () => {
+        const isHidden = secretPassInput.type === 'password';
+        secretPassInput.type = isHidden ? 'text' : 'password';
+        togglePassVisibility.innerHTML = isHidden
+          ? '<i class="fa-regular fa-eye-slash"></i>'
+          : '<i class="fa-regular fa-eye"></i>';
+      });
+    }
+
+    if (demoLockForm && secretPassInput) {
+      demoLockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = secretPassInput.value.trim().toUpperCase();
+        const validCodes = (Array.isArray(activeConfig.demoSecretCodes) ? activeConfig.demoSecretCodes : SITE_CONFIG.demoSecretCodes)
+          .map((code) => String(code || '').trim().toUpperCase())
+          .filter(Boolean);
+
+        const dynamicTimeCode = getDynamicTimePasscode();
+        if (dynamicTimeCode) {
+          validCodes.push(dynamicTimeCode);
+        }
+
+        if (validCodes.includes(entered)) {
+          if (lockErrorMsg) lockErrorMsg.classList.add('hidden');
+          unlockDemo(false);
+        } else {
+          if (lockErrorMsg) lockErrorMsg.classList.remove('hidden');
+          if (demoLockCard) {
+            demoLockCard.classList.remove('shake-error');
+            void demoLockCard.offsetWidth;
+            demoLockCard.classList.add('shake-error');
+          }
+          secretPassInput.value = '';
+          secretPassInput.focus();
+        }
+      });
+    }
+
+    /* =========================================================
+       0C. HOST SETTINGS MODAL (Live Edit & Copy Config)
+       ========================================================= */
+    const settingsModal = document.getElementById('settingsModal');
+
+    function createEditorRowHtml(side, contact = { name: '', phone: '', tag: '' }) {
+      return `
+        <div class="contact-edit-row grid grid-cols-12 gap-2 items-center" data-side="${side}">
+          <input type="text" class="cfg-name col-span-5 px-2.5 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-gold-300 text-xs focus:outline-none focus:border-gold-400" placeholder="Full Name" value="${escapeHtml(contact.name)}" />
+          <input type="tel" class="cfg-phone col-span-4 px-2.5 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-gold-300 text-xs focus:outline-none focus:border-gold-400" placeholder="10-digit No." value="${escapeHtml(contact.phone)}" />
+          <input type="text" class="cfg-tag col-span-2 px-2 py-2 rounded-lg bg-navy-900 border border-gold-500/30 text-gold-300 text-xs focus:outline-none focus:border-gold-400" placeholder="Tag" value="${escapeHtml(contact.tag || '')}" />
+          <button type="button" onclick="this.closest('.contact-edit-row').remove()" aria-label="Remove contact" class="col-span-1 h-8 rounded-lg bg-crimson-900/70 border border-crimson-700/60 text-gold-300 hover:bg-crimson-700 flex items-center justify-center text-xs transition">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function addContactRow(side) {
+      const listEl = document.getElementById(side === 'groom' ? 'editGroomList' : 'editBrideList');
+      if (!listEl) return;
+      listEl.insertAdjacentHTML('beforeend', createEditorRowHtml(side));
+    }
+
+    function openSettingsModal() {
+      if (!settingsModal) return;
+      const demoToggle = document.getElementById('cfgDemoEnabled');
+      const dynamicPrefixInput = document.getElementById('cfgDynamicPrefix');
+      const passInput = document.getElementById('cfgPasscode');
+      const rsvpPhoneInput = document.getElementById('cfgRsvpPhone');
+      const groomListEl = document.getElementById('editGroomList');
+      const brideListEl = document.getElementById('editBrideList');
+
+      if (demoToggle) demoToggle.checked = Boolean(activeConfig.demoLockEnabled);
+      if (dynamicPrefixInput) dynamicPrefixInput.value = activeConfig.dynamicTimePasswordPrefix ?? SITE_CONFIG.dynamicTimePasswordPrefix;
+      if (passInput) passInput.value = (activeConfig.demoSecretCodes || SITE_CONFIG.demoSecretCodes).join(', ');
+      if (rsvpPhoneInput) rsvpPhoneInput.value = cleanPhoneDigits(activeConfig.rsvpWhatsappNumber);
+
+      if (groomListEl) {
+        groomListEl.innerHTML = (activeConfig.groomContacts || [])
+          .map((c) => createEditorRowHtml('groom', c))
+          .join('');
+      }
+      if (brideListEl) {
+        brideListEl.innerHTML = (activeConfig.brideContacts || [])
+          .map((c) => createEditorRowHtml('bride', c))
+          .join('');
+      }
+
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      if (!settingsModal) return;
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    }
+
+    function collectConfigFromModal() {
+      const demoEnabled = Boolean(document.getElementById('cfgDemoEnabled')?.checked);
+      const dynamicPrefix = (document.getElementById('cfgDynamicPrefix')?.value || '').trim();
+      const rawPasscodes = (document.getElementById('cfgPasscode')?.value || '').split(',')
+        .map((c) => c.trim())
+        .filter(Boolean);
+      const passcodes = rawPasscodes.length > 0 ? rawPasscodes : (dynamicPrefix ? [] : ['chutanki']);
+      const rsvpPhone = cleanPhoneDigits(document.getElementById('cfgRsvpPhone')?.value || '8520067572') || '8520067572';
+
+      const readRows = (containerId) => {
+        const rows = document.querySelectorAll(`#${containerId} .contact-edit-row`);
+        const list = [];
+        rows.forEach((row) => {
+          const name = (row.querySelector('.cfg-name')?.value || '').trim();
+          const phone = cleanPhoneDigits(row.querySelector('.cfg-phone')?.value || '');
+          const tag = (row.querySelector('.cfg-tag')?.value || '').trim();
+          if (name && phone) {
+            list.push({ name, phone, tag });
+          }
+        });
+        return list;
+      };
+
+      return {
+        demoLockEnabled: demoEnabled,
+        dynamicTimePasswordPrefix: dynamicPrefix,
+        demoSecretCodes: passcodes,
+        rsvpWhatsappNumber: rsvpPhone,
+        groomContacts: readRows('editGroomList'),
+        brideContacts: readRows('editBrideList'),
+      };
+    }
+
+    function saveSettingsFromModal() {
+      activeConfig = collectConfigFromModal();
+      try {
+        localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(activeConfig));
+      } catch (e) {}
+
+      renderContacts();
+      closeSettingsModal();
+      showToast('Settings saved & applied live! ✨');
+    }
+
+    function copyConfigForDeployment() {
+      const cfg = collectConfigFromModal();
+      const snippet = `const SITE_CONFIG = ${JSON.stringify(cfg, null, 2)};`;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = snippet;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('SITE_CONFIG copied! Paste into index.html to deploy 📋');
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+    }
+
+    function resetSettingsToDefault() {
+      try {
+        localStorage.removeItem(CONFIG_STORAGE_KEY);
+      } catch (e) {}
+      activeConfig = JSON.parse(JSON.stringify(SITE_CONFIG));
+      renderContacts();
+      openSettingsModal();
+      showToast('Reset to default file settings');
+    }
+
     /* =========================================================
        1. CONTINUOUS BACKGROUND MUSIC + FESTIVE CHIMES (Default ON)
        ========================================================= */
@@ -1472,6 +1988,7 @@
 
     // Seamlessly start background music on the very first user interaction (browser autoplay policy)
     function unlockAudioOnFirstGesture() {
+      if (!isDemoUnlocked) return;
       if (soundEnabled && !bgMusicPlaying) {
         initAudio();
         startBackgroundMusic();
@@ -1483,89 +2000,94 @@
     window.addEventListener('keydown', unlockAudioOnFirstGesture, { passive: true });
 
     /* =========================================================
-       2. GRAND OPENING & CLOSING CURTAIN GATE
+       2. CUSTOM TOAST HELPER (No alert() used)
+       ========================================================= */
+    let toastTimer = null;
+    function showToast(message) {
+      const toastEl = document.getElementById('toast');
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', '-translate-y-3', 'pointer-events-none');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', '-translate-y-3', 'pointer-events-none');
+      }, 2800);
+    }
+
+    /* =========================================================
+       3. ROYAL CURTAIN GATE OPEN / REPLAY & HERO CASCADE
        ========================================================= */
     const curtainOverlay = document.getElementById('curtainOverlay');
     const openInviteBtn = document.getElementById('openInviteBtn');
+    const heroStaggerItems = document.querySelectorAll('.hero-stagger');
 
-    function openCurtain() {
-      curtainOverlay.classList.add('opened');
-      fireConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.45, 95);
-      // Side marigold/gold celebratory bursts for grand Indian reveal
-      setTimeout(() => {
-        fireConfettiBurst(window.innerWidth * 0.18, window.innerHeight * 0.35, 45);
-        fireConfettiBurst(window.innerWidth * 0.82, window.innerHeight * 0.35, 45);
-      }, 320);
-
-      if (soundEnabled) {
-        initAudio();
-        startBackgroundMusic();
-        playFestiveChime(true);
-      }
-
-      // Staggered Hero Cascade Reveal right after gates open
-      document.querySelectorAll('.hero-stagger').forEach((el) => {
-        const delay = parseInt(el.getAttribute('data-delay') || '150', 10);
+    function revealHeroStagger() {
+      heroStaggerItems.forEach((el) => {
+        const delay = parseInt(el.getAttribute('data-delay') || '0', 10);
         setTimeout(() => {
           el.classList.add('revealed');
-        }, delay + 200);
+        }, 350 + delay);
       });
+    }
 
-      // Trigger scroll reveal animations for visible sections
-      setTimeout(() => {
-        document.querySelectorAll('.reveal').forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.95) {
-            el.classList.add('visible');
-          }
-        });
-      }, 350);
+    function resetHeroStagger() {
+      heroStaggerItems.forEach((el) => el.classList.remove('revealed'));
+    }
+
+    if (openInviteBtn && curtainOverlay) {
+      openInviteBtn.addEventListener('click', () => {
+        curtainOverlay.classList.add('opened');
+        if (soundEnabled) {
+          initAudio();
+          startBackgroundMusic();
+          playFestiveChime(true);
+        }
+        revealHeroStagger();
+
+        // Celebratory triple confetti & marigold petal burst
+        fireConfettiBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 70);
+        setTimeout(() => fireConfettiBurst(window.innerWidth * 0.25, window.innerHeight * 0.4, 45), 280);
+        setTimeout(() => fireConfettiBurst(window.innerWidth * 0.75, window.innerHeight * 0.4, 45), 520);
+      });
     }
 
     function closeAndReplayCurtain() {
+      if (!curtainOverlay) return;
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      resetHeroStagger();
       curtainOverlay.classList.remove('opened');
-      document.querySelectorAll('.hero-stagger').forEach((el) => el.classList.remove('revealed'));
-      showToast('Royal gates closed — tap to replay! ✨');
+      playFestiveChime(false);
     }
 
-    openInviteBtn.addEventListener('click', openCurtain);
-
-    // Interactive Golden Sparkle & Lotus Petal Burst on Tap/Click Anywhere
-    const tapIcons = ['✨', '🌸', '🪔', '✦'];
-    document.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button, a, input, select, textarea')) return;
-      for (let i = 0; i < 4; i++) {
-        const sp = document.createElement('span');
-        sp.className = 'tap-sparkle';
-        sp.textContent = tapIcons[Math.floor(Math.random() * tapIcons.length)];
-        sp.style.left = `${e.clientX}px`;
-        sp.style.top = `${e.clientY}px`;
-        sp.style.setProperty('--sx', `${(Math.random() - 0.5) * 90}px`);
-        sp.style.setProperty('--sy', `${-20 - Math.random() * 75}px`);
-        document.body.appendChild(sp);
-        setTimeout(() => sp.remove(), 960);
-      }
-    });
-
     /* =========================================================
-       3. 3D TILT EFFECT ON MUGHAL ARCH PORTRAIT
+       4. COPY HASHTAG TO CLIPBOARD (iFrame-safe execCommand)
        ========================================================= */
-    const tiltArch = document.getElementById('tiltArch');
-    if (tiltArch) {
-      tiltArch.addEventListener('mousemove', (e) => {
-        const rect = tiltArch.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        tiltArch.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) scale(1.02)`;
-      });
-      tiltArch.addEventListener('mouseleave', () => {
-        tiltArch.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+    const copyHashtagBtn = document.getElementById('copyHashtagBtn');
+    if (copyHashtagBtn) {
+      copyHashtagBtn.addEventListener('click', () => {
+        const tag = '#AnkitWedsKajol';
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = tag;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          playFestiveChime(false);
+          showToast('Copied #AnkitWedsKajol to clipboard! ✨');
+        } catch (err) {
+          showToast('Hashtag: #AnkitWedsKajol');
+        }
       });
     }
 
     /* =========================================================
-       4. LIVE COUNTDOWN TO FEB 11, 2027 AT 8:00 PM IST
+       5. LIVE COUNTDOWN TO FEB 11, 2027 AT 8:00 PM IST
        ========================================================= */
     const weddingTargetTime = new Date('2027-02-11T20:00:00+05:30').getTime();
     const cdDays = document.getElementById('cdDays');
@@ -1575,7 +2097,18 @@
     const countdownGrid = document.getElementById('countdownGrid');
     const weddingLiveBanner = document.getElementById('weddingLiveBanner');
 
-    let prevSec = -1;
+    let prevCountdown = { d: '', h: '', m: '', s: '' };
+
+    function setTickValue(el, val, key) {
+      if (!el) return;
+      if (prevCountdown[key] !== val) {
+        el.textContent = val;
+        el.classList.remove('tick-pop');
+        void el.offsetWidth;
+        el.classList.add('tick-pop');
+        prevCountdown[key] = val;
+      }
+    }
 
     function updateCountdown() {
       const now = Date.now();
@@ -1592,24 +2125,17 @@
       const minutes = Math.floor((diff / (1000 * 60)) % 60);
       const seconds = Math.floor((diff / 1000) % 60);
 
-      if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
-      if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
-      if (cdMinutes) cdMinutes.textContent = String(minutes).padStart(2, '0');
-
-      if (cdSeconds && seconds !== prevSec) {
-        cdSeconds.textContent = String(seconds).padStart(2, '0');
-        cdSeconds.classList.remove('tick-pop');
-        void cdSeconds.offsetWidth;
-        cdSeconds.classList.add('tick-pop');
-        prevSec = seconds;
-      }
+      setTickValue(cdDays, String(days).padStart(2, '0'), 'd');
+      setTickValue(cdHours, String(hours).padStart(2, '0'), 'h');
+      setTickValue(cdMinutes, String(minutes).padStart(2, '0'), 'm');
+      setTickValue(cdSeconds, String(seconds).padStart(2, '0'), 's');
     }
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
     /* =========================================================
-       5. INTERACTIVE EVENT FILTER TABS
+       6. EVENT FILTER TABS (All / Engagement / Grand Wedding)
        ========================================================= */
     function filterEvents(type) {
       const cardEng = document.getElementById('cardEngagement');
@@ -1620,7 +2146,8 @@
         wedding: document.getElementById('tabWed'),
       };
 
-      Object.entries(tabs).forEach(([key, btn]) => {
+      Object.keys(tabs).forEach((key) => {
+        const btn = tabs[key];
         if (!btn) return;
         if (key === type) {
           btn.classList.add('bg-gold-500', 'text-navy-950');
@@ -1631,80 +2158,45 @@
         }
       });
 
-      if (cardEng) cardEng.style.display = type === 'wedding' ? 'none' : '';
-      if (cardWed) cardWed.style.display = type === 'engagement' ? 'none' : '';
+      if (cardEng) cardEng.classList.toggle('hidden', type === 'wedding');
+      if (cardWed) cardWed.classList.toggle('hidden', type === 'engagement');
+      playFestiveChime(false);
     }
 
     /* =========================================================
-       6. INTERACTIVE BLESSINGS & VIBES LAUNCHER
+       7. INTERACTIVE BLESSINGS LAUNCHER
        ========================================================= */
-    let vibeTotal = 108;
-    const vibeCounter = document.getElementById('vibeCounter');
+    let vibeCount = 108;
+    const vibeCounterEl = document.getElementById('vibeCounter');
 
     function launchVibe(emoji, label) {
-      vibeTotal += 1;
-      if (vibeCounter) vibeCounter.textContent = String(vibeTotal);
+      vibeCount++;
+      if (vibeCounterEl) vibeCounterEl.textContent = vibeCount;
+      playFestiveChime(false);
 
       for (let i = 0; i < 6; i++) {
-        const el = document.createElement('span');
-        el.className = 'floating-vibe';
-        el.textContent = emoji;
-        el.style.left = `${15 + Math.random() * 70}vw`;
-        el.style.setProperty('--drift', `${(Math.random() - 0.5) * 120}px`);
-        el.style.animationDelay = `${i * 0.08}s`;
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 2800);
+        setTimeout(() => {
+          const span = document.createElement('span');
+          span.className = 'floating-vibe';
+          span.textContent = emoji;
+          span.style.left = `${15 + Math.random() * 70}vw`;
+          span.style.setProperty('--drift', `${(Math.random() - 0.5) * 90}px`);
+          document.body.appendChild(span);
+          setTimeout(() => span.remove(), 2650);
+        }, i * 95);
       }
 
-      fireConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.72, 26);
-      playFestiveChime(false);
       showToast(`${emoji} ${label} sent to Ankit Bhargava & Kajol Shukla!`);
     }
 
     /* =========================================================
-       7. COPY HASHTAG & TOAST NOTIFICATION
-       ========================================================= */
-    let toastTimer = null;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      if (!toast) return;
-      toast.textContent = message;
-      toast.classList.remove('opacity-0', '-translate-y-3');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', '-translate-y-3');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2600);
-    }
-
-    const copyHashtagBtn = document.getElementById('copyHashtagBtn');
-    if (copyHashtagBtn) {
-      copyHashtagBtn.addEventListener('click', () => {
-        const text = '#AnkitWedsKajol';
-        const tempInput = document.createElement('textarea');
-        tempInput.value = text;
-        tempInput.style.position = 'fixed';
-        tempInput.style.opacity = '0';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          document.execCommand('copy');
-          showToast('Copied #AnkitWedsKajol to clipboard! ✨');
-        } catch (err) {
-          showToast('Hashtag: #AnkitWedsKajol ✨');
-        }
-        document.body.removeChild(tempInput);
-      });
-    }
-
-    /* =========================================================
-       8. SLIDING RSVP DRAWER & WHATSAPP CONFIRMATION
+       8. SLIDING RSVP DRAWER & WHATSAPP CONFIRMATION (8520067572)
        ========================================================= */
     const rsvpModal = document.getElementById('rsvpModal');
     const rsvpForm = document.getElementById('rsvpForm');
     const rsvpSuccess = document.getElementById('rsvpSuccess');
+    const rsvpSummaryText = document.getElementById('rsvpSummaryText');
+    const whatsappConfirmLink = document.getElementById('whatsappConfirmLink');
 
     function openRsvpModal() {
       if (!rsvpModal) return;
@@ -1713,6 +2205,7 @@
       requestAnimationFrame(() => {
         rsvpModal.classList.add('open');
       });
+      playFestiveChime(false);
     }
 
     function closeRsvpModal() {
@@ -1721,59 +2214,76 @@
       setTimeout(() => {
         rsvpModal.classList.add('hidden');
         rsvpModal.classList.remove('flex');
-      }, 420);
+      }, 380);
     }
 
     function resetRsvpForm() {
-      if (rsvpSuccess) rsvpSuccess.classList.add('hidden');
       if (rsvpForm) rsvpForm.classList.remove('hidden');
+      if (rsvpSuccess) rsvpSuccess.classList.add('hidden');
     }
 
     if (rsvpForm) {
       rsvpForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = (document.getElementById('guestName')?.value || '').trim();
-        const count = document.getElementById('guestCount')?.value || '1';
-        const events = document.getElementById('guestEvents')?.value || 'Both Celebrations';
-        const wish = (document.getElementById('guestWish')?.value || '').trim() || 'Wishing you both a lifetime of happiness and blessings!';
+        const count = document.getElementById('guestCount')?.value || '2';
+        const events = document.getElementById('guestEvents')?.value || 'Both Celebrations (Feb 10 & 11)';
+        const wish = (document.getElementById('guestWish')?.value || '').trim();
 
-        if (!name) {
-          showToast('Please enter your full name to RSVP 🙏');
-          return;
+        const waMessage =
+          `Namaste! 🙏\n` +
+          `RSVP for Ankit Bhargava & Kajol Shukla's Wedding (#AnkitWedsKajol)\n\n` +
+          `• Name: ${name}\n` +
+          `• Guests: ${count}\n` +
+          `• Attending: ${events}\n` +
+          (wish ? `• Blessings: ${wish}\n` : '') +
+          `\nLooking forward to celebrating with you! 🪔✨`;
+
+        const rsvpDigits = cleanPhoneDigits(activeConfig.rsvpWhatsappNumber) || '8520067572';
+        const waUrl = `https://wa.me/91${rsvpDigits}?text=${encodeURIComponent(waMessage)}`;
+
+        if (rsvpSummaryText) {
+          rsvpSummaryText.textContent = `Thank you, ${name}! Your RSVP for ${count} (${events}) is ready. Tap below to send your confirmation directly on WhatsApp.`;
         }
-
-        const summaryEl = document.getElementById('rsvpSummaryText');
-        if (summaryEl) {
-          summaryEl.textContent = `Thank you, ${name}! We have noted ${count} guest(s) for ${events}. Tap below to send your instant confirmation on WhatsApp.`;
-        }
-
-        const waMessage = encodeURIComponent(
-          `✨ Shubh Vivah RSVP — Ankit Bhargava & Kajol Shukla (#AnkitWedsKajol) ✨\n\nName: ${name}\nGuests: ${count}\nAttending: ${events}\nVenue: Mathur Vaishya Bhawan, Hyderabad\nBlessing: "${wish}"\n\nLooking forward to celebrating the auspicious wedding on Feb 10–11, 2027! 🙏🪔`
-        );
-        const waLink = document.getElementById('whatsappConfirmLink');
-        if (waLink) {
-          waLink.href = `https://wa.me/918520067572?text=${waMessage}`;
+        if (whatsappConfirmLink) {
+          whatsappConfirmLink.href = waUrl;
         }
 
         rsvpForm.classList.add('hidden');
         if (rsvpSuccess) rsvpSuccess.classList.remove('hidden');
 
-        fireConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.5, 70);
         playFestiveChime(true);
+        fireConfettiBurst(window.innerWidth * 0.5, window.innerHeight * 0.5, 55);
       });
     }
 
     /* =========================================================
-       9. SCROLL PROGRESS BAR & INTERSECTION REVEAL ANIMATIONS
+       9. 3D TILT PORTRAIT, SCROLL PROGRESS & REVEAL OBSERVER
        ========================================================= */
+    const tiltArch = document.getElementById('tiltArch');
+    if (tiltArch && window.matchMedia('(pointer: fine)').matches) {
+      tiltArch.addEventListener('mousemove', (e) => {
+        const rect = tiltArch.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        tiltArch.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
+      });
+      tiltArch.addEventListener('mouseleave', () => {
+        tiltArch.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
     const scrollProgress = document.getElementById('scrollProgress');
-    window.addEventListener('scroll', () => {
-      if (!scrollProgress) return;
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-      scrollProgress.style.width = `${pct}%`;
-    }, { passive: true });
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollProgress) return;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      },
+      { passive: true }
+    );
 
     const revealObserver = new IntersectionObserver(
       (entries) => {
@@ -1785,11 +2295,32 @@
       },
       { threshold: 0.14 }
     );
-
     document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
+    /* Interactive Tap/Click Golden Sparkle Burst */
+    const sparkleIcons = ['✨', '🌸', '🪔', '💛'];
+    document.addEventListener('click', (e) => {
+      if (!isDemoUnlocked) return;
+      if (curtainOverlay && !curtainOverlay.classList.contains('opened')) return;
+      if (e.target.closest('button, a, input, select, textarea')) return;
+
+      for (let i = 0; i < 4; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'tap-sparkle';
+        sp.textContent = sparkleIcons[Math.floor(Math.random() * sparkleIcons.length)];
+        sp.style.left = `${e.clientX}px`;
+        sp.style.top = `${e.clientY}px`;
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 26 + Math.random() * 44;
+        sp.style.setProperty('--sx', `${Math.cos(angle) * dist}px`);
+        sp.style.setProperty('--sy', `${Math.sin(angle) * dist - 15}px`);
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 960);
+      }
+    });
+
     /* =========================================================
-       10. AMBIENT BOKEH + MARIGOLD PETALS & CONFETTI CANVASES
+       10. AMBIENT MARIGOLD PETALS + BOKEH & CONFETTI CANVASES
        ========================================================= */
     const ambientCanvas = document.getElementById('ambientCanvas');
     const ambientCtx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
@@ -1798,7 +2329,6 @@
 
     const ambientParticles = [];
     const confettiParticles = [];
-    const festiveColors = ['#D4AF37', '#F3D58D', '#FFF8E7', '#FF9F1C', '#A41623', '#E63946'];
 
     function resizeCanvases() {
       const w = window.innerWidth;
@@ -1815,38 +2345,43 @@
 
     function initAmbientParticles() {
       ambientParticles.length = 0;
-      const total = Math.min(48, Math.floor(window.innerWidth / 22));
-      for (let i = 0; i < total; i++) {
+      const count = window.innerWidth < 640 ? 28 : 48;
+      for (let i = 0; i < count; i++) {
+        const isPetal = i % 3 === 0;
         ambientParticles.push({
           x: Math.random() * window.innerWidth,
           y: Math.random() * window.innerHeight,
-          r: 1.8 + Math.random() * 4.2,
+          r: isPetal ? 3.5 + Math.random() * 3.5 : 1.5 + Math.random() * 2.5,
           vx: (Math.random() - 0.5) * 0.45,
-          vy: -0.25 - Math.random() * 0.45,
-          alpha: 0.2 + Math.random() * 0.5,
-          color: festiveColors[Math.floor(Math.random() * 4)],
-          isPetal: Math.random() > 0.62,
-          angle: Math.random() * Math.PI * 2,
-          spin: (Math.random() - 0.5) * 0.03,
+          vy: isPetal ? 0.35 + Math.random() * 0.55 : -(0.18 + Math.random() * 0.35),
+          alpha: 0.25 + Math.random() * 0.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.03,
+          isPetal,
+          color: isPetal
+            ? Math.random() > 0.5
+              ? '#FF9F1C'
+              : '#D4AF37'
+            : '#F3D58D',
         });
       }
     }
 
     function fireConfettiBurst(originX, originY, count = 60) {
+      const colors = ['#D4AF37', '#F3D58D', '#FFF8E7', '#FF9F1C', '#A41623'];
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = 3 + Math.random() * 9;
+        const speed = 2.5 + Math.random() * 7.5;
         confettiParticles.push({
           x: originX,
           y: originY,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 3.5,
-          size: 4 + Math.random() * 6,
-          color: festiveColors[Math.floor(Math.random() * festiveColors.length)],
-          rotation: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.22,
+          vy: Math.sin(angle) * speed - 3,
+          size: 4 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.2,
           life: 1,
-          decay: 0.011 + Math.random() * 0.01,
         });
       }
     }
@@ -1854,34 +2389,33 @@
     function animateCanvases() {
       if (ambientCtx && ambientCanvas) {
         ambientCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
-        for (const p of ambientParticles) {
+        ambientParticles.forEach((p) => {
           p.x += p.vx;
           p.y += p.vy;
-          p.angle += p.spin;
+          p.rot += p.vRot;
 
-          if (p.y < -15) {
-            p.y = ambientCanvas.height + 15;
-            p.x = Math.random() * ambientCanvas.width;
-          }
-          if (p.x < -15) p.x = ambientCanvas.width + 15;
-          if (p.x > ambientCanvas.width + 15) p.x = -15;
+          if (p.y > ambientCanvas.height + 12) p.y = -10;
+          if (p.y < -12) p.y = ambientCanvas.height + 10;
+          if (p.x > ambientCanvas.width + 12) p.x = -10;
+          if (p.x < -12) p.x = ambientCanvas.width + 10;
 
           ambientCtx.save();
           ambientCtx.globalAlpha = p.alpha;
           ambientCtx.fillStyle = p.color;
+          ambientCtx.translate(p.x, p.y);
+          ambientCtx.rotate(p.rot);
+
           if (p.isPetal) {
-            ambientCtx.translate(p.x, p.y);
-            ambientCtx.rotate(p.angle);
             ambientCtx.beginPath();
             ambientCtx.ellipse(0, 0, p.r * 1.4, p.r * 0.75, 0, 0, Math.PI * 2);
             ambientCtx.fill();
           } else {
             ambientCtx.beginPath();
-            ambientCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ambientCtx.arc(0, 0, p.r, 0, Math.PI * 2);
             ambientCtx.fill();
           }
           ambientCtx.restore();
-        }
+        });
       }
 
       if (confettiCtx && confettiCanvas) {
@@ -1890,10 +2424,10 @@
           const c = confettiParticles[i];
           c.x += c.vx;
           c.y += c.vy;
-          c.vy += 0.16;
+          c.vy += 0.14;
           c.vx *= 0.99;
-          c.rotation += c.vRot;
-          c.life -= c.decay;
+          c.rot += c.vRot;
+          c.life -= 0.013;
 
           if (c.life <= 0) {
             confettiParticles.splice(i, 1);
@@ -1901,11 +2435,11 @@
           }
 
           confettiCtx.save();
-          confettiCtx.globalAlpha = c.life;
+          confettiCtx.globalAlpha = Math.max(0, c.life);
           confettiCtx.translate(c.x, c.y);
-          confettiCtx.rotate(c.rotation);
+          confettiCtx.rotate(c.rot);
           confettiCtx.fillStyle = c.color;
-          confettiCtx.fillRect(-c.size / 2, -c.size / 3, c.size, c.size * 0.65);
+          confettiCtx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
           confettiCtx.restore();
         }
       }
@@ -1913,16 +2447,11 @@
       requestAnimationFrame(animateCanvases);
     }
 
-    window.addEventListener('resize', () => {
-      resizeCanvases();
-      initAmbientParticles();
-    });
-
+    window.addEventListener('resize', resizeCanvases);
     window.onload = function () {
       resizeCanvases();
       initAmbientParticles();
       animateCanvases();
-      updateSoundUI();
     };
   </script>
 </body>

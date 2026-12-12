@@ -721,6 +721,252 @@
       .mobile-dock {
         bottom: max(0.85rem, env(safe-area-inset-bottom));
       }
+
+      /* =========================================
+       10. EXTRA CATCHY ROYAL ANIMATIONS & ENGAGING UI
+       ========================================= */
+      /* Continuous gentle levitation for centerpiece arch & icons */
+      .arch-float {
+        animation: archFloat 5.5s ease-in-out infinite;
+      }
+      @keyframes archFloat {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-9px);
+        }
+      }
+
+      .icon-float {
+        display: inline-flex;
+        animation: iconFloat 3.2s ease-in-out infinite;
+      }
+      @keyframes iconFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-3deg) scale(1);
+        }
+        50% {
+          transform: translateY(-5px) rotate(4deg) scale(1.06);
+        }
+      }
+
+      /* Warm breathing radial halo behind monogram & arch */
+      .halo-aura {
+        position: absolute;
+        border-radius: 9999px;
+        background: radial-gradient(
+          circle,
+          rgba(212, 175, 55, 0.28) 0%,
+          rgba(139, 30, 63, 0.16) 45%,
+          transparent 72%
+        );
+        filter: blur(18px);
+        animation: haloPulse 4.2s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+      @keyframes haloPulse {
+        0% {
+          transform: scale(0.92);
+          opacity: 0.65;
+        }
+        100% {
+          transform: scale(1.1);
+          opacity: 1;
+        }
+      }
+
+      /* Animated gold border glow on countdown seconds & featured buttons */
+      .countdown-glow {
+        position: relative;
+        overflow: hidden;
+      }
+      .countdown-glow::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          circle at 50% 0%,
+          rgba(243, 213, 141, 0.22),
+          transparent 68%
+        );
+        animation: cardBreath 2s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+      @keyframes cardBreath {
+        0% {
+          opacity: 0.3;
+        }
+        100% {
+          opacity: 0.95;
+        }
+      }
+
+      /* Orbiting sparkles around the wax seal */
+      .seal-orbit {
+        position: absolute;
+        inset: -26px;
+        border-radius: 9999px;
+        border: 1px dashed rgba(243, 213, 141, 0.35);
+        animation: mandalaSpin 18s linear infinite;
+        pointer-events: none;
+      }
+      .seal-orbit-dot {
+        position: absolute;
+        top: -5px;
+        left: 50%;
+        width: 9px;
+        height: 9px;
+        margin-left: -4.5px;
+        border-radius: 9999px;
+        background: #fff8e7;
+        box-shadow: 0 0 12px 3px #f3d58d;
+      }
+      .seal-orbit-dot.bottom {
+        top: auto;
+        bottom: -5px;
+      }
+
+      /* Royal Door Filigree Spin */
+      .door-mandala {
+        animation: mandalaSpin 36s linear infinite;
+      }
+      .door-mandala-rev {
+        animation: mandalaSpinReverse 36s linear infinite;
+      }
+
+      /* CTA Shimmer Sweep */
+      .btn-royal-shine {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-royal-shine::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 55%;
+        height: 100%;
+        background: linear-gradient(
+          110deg,
+          transparent 0%,
+          rgba(255, 248, 231, 0.32) 50%,
+          transparent 100%
+        );
+        transform: skewX(-20deg);
+        animation: btnShine 3.6s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes btnShine {
+        0%,
+        55% {
+          left: -100%;
+        }
+        100% {
+          left: 155%;
+        }
+      }
+
+      /* Animated Royal Section Divider */
+      .royal-divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin: 0.75rem auto;
+        max-width: 320px;
+        opacity: 0.9;
+      }
+      .royal-divider-line {
+        height: 1px;
+        flex: 1;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(212, 175, 55, 0.75),
+          transparent
+        );
+      }
+      .lotus-pulse {
+        display: inline-block;
+        animation: lotusPulse 3s ease-in-out infinite;
+      }
+      @keyframes lotusPulse {
+        0%,
+        100% {
+          transform: scale(1) rotate(0deg);
+          filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.4));
+        }
+        50% {
+          transform: scale(1.16) rotate(6deg);
+          filter: drop-shadow(0 0 14px rgba(243, 213, 141, 0.85));
+        }
+      }
+
+      /* Interactive Sacred Diya Lamp */
+      .sacred-diya-btn {
+        transition:
+          transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+          border-color 0.3s ease,
+          box-shadow 0.3s ease,
+          background-color 0.3s ease;
+      }
+      .sacred-diya-btn.lit {
+        border-color: rgba(243, 213, 141, 0.85);
+        background: radial-gradient(
+          circle at 50% 35%,
+          rgba(255, 183, 77, 0.25),
+          rgba(139, 30, 63, 0.35) 70%,
+          rgba(11, 19, 43, 0.9)
+        );
+        box-shadow:
+          0 0 26px rgba(255, 180, 50, 0.35),
+          inset 0 0 18px rgba(243, 213, 141, 0.16);
+      }
+      .sacred-diya-flame {
+        opacity: 0.22;
+        filter: grayscale(0.85);
+        transition: all 0.35s ease;
+      }
+      .sacred-diya-btn.lit .sacred-diya-flame {
+        opacity: 1;
+        filter: drop-shadow(0 0 14px rgba(255, 180, 50, 0.95));
+        animation: diyaFlicker 1.4s ease-in-out infinite alternate;
+      }
+
+      /* Sound Toggle Playing Pulse */
+      .music-active-glow {
+        animation: musicGlow 2.4s ease-in-out infinite alternate;
+      }
+      @keyframes musicGlow {
+        0% {
+          box-shadow: 0 0 14px rgba(212, 175, 55, 0.28);
+        }
+        100% {
+          box-shadow:
+            0 0 26px rgba(243, 213, 141, 0.62),
+            0 0 42px rgba(164, 22, 35, 0.35);
+        }
+      }
+
+      /* Ritual Card Active Highlight */
+      .ritual-card {
+        cursor: pointer;
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+      .ritual-card.active-ritual {
+        border-color: rgba(243, 213, 141, 0.9);
+        transform: translateY(-6px) scale(1.015);
+        box-shadow:
+          0 20px 45px rgba(0, 0, 0, 0.55),
+          0 0 32px rgba(212, 175, 55, 0.28);
+      }
     </style>
   </head>
   <body
@@ -793,8 +1039,8 @@
       </div>
     </div>
 
-    <!-- Optional Custom MP3 Hook: Uncomment below and place music.mp3 in the same folder to use your own track -->
-    <!-- <audio id="custom-music" src="music.mp3" loop preload="auto"></audio> -->
+    <!-- Royal Wedding Background Music -->
+    <audio id="custom-music" src="music1.mp3" loop preload="auto"></audio>
 
     <!-- Ambient Floating Bokeh & Marigold Petals Canvas -->
     <canvas
@@ -847,7 +1093,7 @@
       <!-- Left Royal Door -->
       <div class="curtain-door door-left">
         <div
-          class="opacity-15 text-gold-400 text-[12rem] font-royal select-none -translate-x-10"
+          class="door-mandala opacity-20 text-gold-400 text-[12rem] font-royal select-none -translate-x-10"
         >
           ✦
         </div>
@@ -855,7 +1101,7 @@
       <!-- Right Royal Door -->
       <div class="curtain-door door-right">
         <div
-          class="opacity-15 text-gold-400 text-[12rem] font-royal select-none translate-x-10"
+          class="door-mandala-rev opacity-20 text-gold-400 text-[12rem] font-royal select-none translate-x-10"
         >
           ✦
         </div>
@@ -875,6 +1121,10 @@
         <!-- Embossed Gold A & K Crest -->
         <div class="wax-seal mb-7">
           <div class="pulse-ring"></div>
+          <div class="seal-orbit" aria-hidden="true">
+            <span class="seal-orbit-dot"></span>
+            <span class="seal-orbit-dot bottom"></span>
+          </div>
           <div
             class="w-[126px] h-[126px] rounded-full border-2 border-navy-900/35 flex flex-col items-center justify-center bg-gradient-to-br from-gold-400/20 to-navy-950/20"
           >
@@ -904,7 +1154,7 @@
         <button
           id="openInviteBtn"
           type="button"
-          class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-crimson-800 via-crimson-700 to-crimson-800 text-gold-300 font-semibold tracking-wider uppercase text-xs sm:text-sm border border-gold-400/70 shadow-[0_0_35px_rgba(212,175,55,0.45)] hover:shadow-[0_0_50px_rgba(243,213,141,0.75)] hover:scale-105 active:scale-95 transition-all duration-300"
+          class="btn-royal-shine group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-crimson-800 via-crimson-700 to-crimson-800 text-gold-300 font-semibold tracking-wider uppercase text-xs sm:text-sm border border-gold-400/70 shadow-[0_0_35px_rgba(212,175,55,0.45)] hover:shadow-[0_0_50px_rgba(243,213,141,0.75)] hover:scale-105 active:scale-95 transition-all duration-300"
         >
           <i
             class="fa-solid fa-envelope-open-text text-gold-400 group-hover:rotate-12 transition-transform"
@@ -994,9 +1244,10 @@
 
         <!-- Grand Royal AK Monogram Reveal -->
         <div
-          class="hero-stagger my-3 sm:my-5 flex flex-col items-center justify-center"
+          class="hero-stagger relative my-3 sm:my-5 flex flex-col items-center justify-center"
           data-delay="120"
         >
+          <div class="halo-aura w-56 h-24 sm:w-72 sm:h-28"></div>
           <div
             class="relative inline-flex items-center justify-center px-8 py-3 sm:px-12 sm:py-4 rounded-full bg-gradient-to-b from-navy-800/80 via-navy-900/90 to-navy-950/80 border border-gold-400/55 shadow-[0_0_45px_rgba(212,175,55,0.28)]"
           >
@@ -1071,7 +1322,10 @@
 
           <!-- 3D Tilt Arch Card -->
           <div
-            class="arch-stage w-full max-w-[min(82vw,300px)] sm:max-w-[345px] relative z-10"
+            class="halo-aura w-[300px] h-[360px] sm:w-[390px] sm:h-[460px]"
+          ></div>
+          <div
+            class="arch-stage arch-float w-full max-w-[min(82vw,300px)] sm:max-w-[345px] relative z-10"
           >
             <div id="tiltArch" class="arch-card">
               <!-- Twinkling Fairy Lights -->
@@ -1204,6 +1458,54 @@
       </section>
 
       <!-- =======================================================
+         6B. ROYAL HOSPITALITY & CELEBRATION QUICK GUIDE
+         ======================================================= -->
+      <section id="guide" class="max-w-5xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 reveal reveal-up">
+          <div class="royal-card rounded-2xl p-5 text-center">
+            <div class="icon-float text-2xl mb-2">🍽️</div>
+            <h4 class="font-royal text-sm text-gold-300 font-bold mb-1">
+              Royal Vegetarian Feast
+            </h4>
+            <p class="text-xs text-gold-300/75 leading-relaxed">
+              Traditional celebratory sweets &amp; pure vegetarian royal dining
+              on both evenings.
+            </p>
+          </div>
+          <div class="royal-card rounded-2xl p-5 text-center">
+            <div class="icon-float text-2xl mb-2">📍</div>
+            <h4 class="font-royal text-sm text-gold-300 font-bold mb-1">
+              Aghapura Landmark
+            </h4>
+            <p class="text-xs text-gold-300/75 leading-relaxed">
+              Mathur Vaishya Bhawan, Darus Salam — easily reachable from central
+              Hyderabad.
+            </p>
+          </div>
+          <div
+            class="royal-card rounded-2xl p-5 text-center flex flex-col items-center justify-between"
+          >
+            <div>
+              <div class="icon-float text-2xl mb-2">💌</div>
+              <h4 class="font-royal text-sm text-gold-300 font-bold mb-1">
+                Share With Family
+              </h4>
+              <p class="text-xs text-gold-300/75 leading-relaxed mb-3">
+                Spread the joy! Share this royal invite link with loved ones.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="shareWeddingInvite()"
+              class="px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 text-xs font-semibold hover:bg-gold-500 hover:text-navy-950 transition active:scale-95"
+            >
+              <i class="fa-solid fa-share-nodes mr-1.5"></i>Share Invite
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
          3. ROYAL EDITORIAL MARQUEE RIBBON
          ======================================================= -->
       <div
@@ -1288,7 +1590,7 @@
               Minutes
             </p>
           </div>
-          <div class="countdown-card rounded-2xl p-4 sm:p-6">
+          <div class="countdown-card countdown-glow rounded-2xl p-4 sm:p-6">
             <div
               id="cdSeconds"
               class="font-royal text-3xl sm:text-5xl font-bold text-gold-400 leading-none"
@@ -1381,7 +1683,7 @@
                 </h4>
               </div>
               <div
-                class="w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-2xl shrink-0"
+                class="icon-float w-12 h-12 rounded-2xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-2xl shrink-0"
               >
                 💍
               </div>
@@ -1460,7 +1762,7 @@
                 </h4>
               </div>
               <div
-                class="w-12 h-12 rounded-2xl bg-crimson-800/60 border border-gold-400/50 flex items-center justify-center text-2xl shrink-0"
+                class="icon-float w-12 h-12 rounded-2xl bg-crimson-800/60 border border-gold-400/50 flex items-center justify-center text-2xl shrink-0"
               >
                 🪔
               </div>
@@ -1525,6 +1827,176 @@
         </div>
       </section>
 
+      <!-- Animated Lotus Divider -->
+      <div class="royal-divider reveal reveal-zoom" aria-hidden="true">
+        <span class="royal-divider-line"></span>
+        <span class="lotus-pulse text-gold-400 text-xl">🪷</span>
+        <span class="royal-divider-line"></span>
+      </div>
+
+      <!-- =======================================================
+         5AA. SACRED RITUALS & ROYAL DRESS PALETTE (ENGAGING GUIDE)
+         ======================================================= -->
+      <section id="rituals" class="max-w-5xl mx-auto px-4 py-10">
+        <div class="text-center reveal reveal-up mb-8">
+          <p
+            class="text-xs uppercase tracking-[0.35em] text-gold-400 font-semibold mb-2"
+          >
+            Vedic Traditions &amp; Royal Vibe
+          </p>
+          <h3
+            class="font-royal text-2xl sm:text-4xl gold-shimmer font-bold mb-2"
+          >
+            Sacred Moments &amp; Dress Palette
+          </h3>
+          <p class="text-xs sm:text-sm text-gold-300/80 max-w-xl mx-auto">
+            Tap any ritual card below to highlight its auspicious highlights
+            &amp; celebration mood.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
+          <button
+            type="button"
+            onclick="
+              selectRitualCard(this, 'Ring Exchange & Tilak • Feb 10, 7:00 PM')
+            "
+            class="ritual-card royal-card active-ritual text-left rounded-2xl p-5 reveal reveal-up"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="icon-float text-2xl">💍</span>
+              <span
+                class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-300 font-bold"
+                >Feb 10</span
+              >
+            </div>
+            <h4 class="font-royal text-base text-gold-300 font-bold mb-1">
+              Ring Ceremony
+            </h4>
+            <p class="text-xs text-gold-300/75 leading-relaxed">
+              Sacred tilak, exchange of rings &amp; joyous family blessings.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onclick="
+              selectRitualCard(this, 'Sangeet & Royal Feast • Feb 10, 7:30 PM')
+            "
+            class="ritual-card royal-card text-left rounded-2xl p-5 reveal reveal-up"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="icon-float text-2xl">🎶</span>
+              <span
+                class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-300 font-bold"
+                >Feb 10</span
+              >
+            </div>
+            <h4 class="font-royal text-base text-gold-300 font-bold mb-1">
+              Sangeet &amp; Feast
+            </h4>
+            <p class="text-xs text-gold-300/75 leading-relaxed">
+              Soulful melodies, dance floor sparkle &amp; grand vegetarian
+              banquet.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onclick="
+              selectRitualCard(
+                this,
+                'Baraat Swagat & Varmala • Feb 11, 8:00 PM',
+              )
+            "
+            class="ritual-card royal-card text-left rounded-2xl p-5 reveal reveal-up"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="icon-float text-2xl">🥁</span>
+              <span
+                class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-crimson-800/70 border border-gold-400/40 text-gold-300 font-bold"
+                >Feb 11</span
+              >
+            </div>
+            <h4 class="font-royal text-base text-gold-300 font-bold mb-1">
+              Baraat &amp; Varmala
+            </h4>
+            <p class="text-xs text-gold-300/75 leading-relaxed">
+              Dhol beats, royal procession welcome &amp; floral garland
+              exchange.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onclick="
+              selectRitualCard(this, 'Vedic Saat Phere • Feb 11, Shubh Muhurat')
+            "
+            class="ritual-card royal-card text-left rounded-2xl p-5 reveal reveal-up"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="icon-float text-2xl">🔥</span>
+              <span
+                class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-crimson-800/70 border border-gold-400/40 text-gold-300 font-bold"
+                >Feb 11</span
+              >
+            </div>
+            <h4 class="font-royal text-base text-gold-300 font-bold mb-1">
+              Saat Phere
+            </h4>
+            <p class="text-xs text-gold-300/75 leading-relaxed">
+              Seven sacred promises around holy Agni uniting two souls forever.
+            </p>
+          </button>
+        </div>
+
+        <!-- Royal Attire Color Swatches -->
+        <div
+          class="royal-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 reveal reveal-zoom"
+        >
+          <div class="text-center sm:text-left">
+            <p
+              class="text-[10px] uppercase tracking-[0.28em] text-gold-400 font-bold mb-1"
+            >
+              Celebration Dress Inspiration
+            </p>
+            <p class="text-xs sm:text-sm text-gold-300/90">
+              Festive Indian Ethnic • Royal Navy, Crimson, Marigold &amp; Gold
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              onclick="launchVibe('💙', 'Royal Midnight Navy')"
+              aria-label="Royal Midnight Navy theme swatch"
+              class="w-9 h-9 rounded-full bg-[#0B132B] border-2 border-gold-400 shadow-[0_0_15px_rgba(212,175,55,0.4)] hover:scale-115 active:scale-95 transition"
+              title="Royal Midnight Navy"
+            ></button>
+            <button
+              type="button"
+              onclick="launchVibe('❤️', 'Bridal Crimson')"
+              aria-label="Bridal Crimson theme swatch"
+              class="w-9 h-9 rounded-full bg-[#8B1E3F] border-2 border-gold-400 shadow-[0_0_15px_rgba(164,22,35,0.5)] hover:scale-115 active:scale-95 transition"
+              title="Bridal Crimson"
+            ></button>
+            <button
+              type="button"
+              onclick="launchVibe('✨', 'Champagne Gold')"
+              aria-label="Champagne Gold theme swatch"
+              class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-300 via-gold-400 to-gold-600 border-2 border-gold-300 shadow-[0_0_15px_rgba(243,213,141,0.55)] hover:scale-115 active:scale-95 transition"
+              title="Champagne Gold"
+            ></button>
+            <button
+              type="button"
+              onclick="launchVibe('🌼', 'Marigold Festive')"
+              aria-label="Marigold Festive theme swatch"
+              class="w-9 h-9 rounded-full bg-[#FF9F1C] border-2 border-gold-300 shadow-[0_0_15px_rgba(255,159,28,0.55)] hover:scale-115 active:scale-95 transition"
+              title="Marigold Festive"
+            ></button>
+          </div>
+        </div>
+      </section>
+
       <!-- =======================================================
          5A. WITH THE BLESSINGS OF OUR FAMILIES
          ======================================================= -->
@@ -1574,6 +2046,54 @@
                 Proud Parents of Kajol Shukla
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+         6B. ROYAL HOSPITALITY & CELEBRATION QUICK GUIDE
+         ======================================================= -->
+      <section id="guide" class="max-w-5xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 reveal reveal-up">
+          <div class="royal-card rounded-2xl p-5 text-center">
+            <div class="icon-float text-2xl mb-2">🍽️</div>
+            <h4 class="font-royal text-sm text-gold-300 font-bold mb-1">
+              Royal Vegetarian Feast
+            </h4>
+            <p class="text-xs text-gold-300/75 leading-relaxed">
+              Traditional celebratory sweets &amp; pure vegetarian royal dining
+              on both evenings.
+            </p>
+          </div>
+          <div class="royal-card rounded-2xl p-5 text-center">
+            <div class="icon-float text-2xl mb-2">📍</div>
+            <h4 class="font-royal text-sm text-gold-300 font-bold mb-1">
+              Aghapura Landmark
+            </h4>
+            <p class="text-xs text-gold-300/75 leading-relaxed">
+              Mathur Vaishya Bhawan, Darus Salam — easily reachable from central
+              Hyderabad.
+            </p>
+          </div>
+          <div
+            class="royal-card rounded-2xl p-5 text-center flex flex-col items-center justify-between"
+          >
+            <div>
+              <div class="icon-float text-2xl mb-2">💌</div>
+              <h4 class="font-royal text-sm text-gold-300 font-bold mb-1">
+                Share With Family
+              </h4>
+              <p class="text-xs text-gold-300/75 leading-relaxed mb-3">
+                Spread the joy! Share this royal invite link with loved ones.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="shareWeddingInvite()"
+              class="px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 text-xs font-semibold hover:bg-gold-500 hover:text-navy-950 transition active:scale-95"
+            >
+              <i class="fa-solid fa-share-nodes mr-1.5"></i>Share Invite
+            </button>
           </div>
         </div>
       </section>
@@ -1641,6 +2161,184 @@
             <span id="vibeCounter" class="font-bold text-gold-300">108</span>
             heartfelt blessings showered so far
           </p>
+        </div>
+      </section>
+
+      <!-- Animated Lotus Divider -->
+      <div class="royal-divider reveal reveal-zoom" aria-hidden="true">
+        <span class="royal-divider-line"></span>
+        <span class="lotus-pulse text-gold-400 text-xl">🪔</span>
+        <span class="royal-divider-line"></span>
+      </div>
+
+      <!-- =======================================================
+         5C. INTERACTIVE SACRED DIYA LIGHTING & ROYAL WISHES WALL
+         ======================================================= -->
+      <section id="wishes" class="max-w-5xl mx-auto px-4 py-10">
+        <!-- Interactive 5 Sacred Diyas Ritual -->
+        <div
+          class="royal-card rounded-3xl p-6 sm:p-8 text-center mb-8 reveal reveal-up"
+        >
+          <p
+            class="text-xs uppercase tracking-[0.32em] text-gold-400 font-semibold mb-2"
+          >
+            Interactive Shubh Ritual
+          </p>
+          <h3
+            class="font-royal text-2xl sm:text-3xl gold-shimmer font-bold mb-2"
+          >
+            Light the Five Sacred Diyas
+          </h3>
+          <p class="text-xs sm:text-sm text-gold-300/80 mb-6">
+            Tap each diya below to illuminate the mandap with auspicious
+            blessings for Ankit &amp; Kajol.
+          </p>
+
+          <div
+            id="diyaGrid"
+            class="grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-3xl mx-auto mb-5"
+          >
+            <button
+              type="button"
+              onclick="lightSacredDiya(this, 'Love & Devotion')"
+              class="sacred-diya-btn lit rounded-2xl p-3.5 bg-navy-950/75 border border-gold-500/35 flex flex-col items-center gap-1.5 hover:scale-105 active:scale-95"
+            >
+              <span class="sacred-diya-flame text-3xl">🪔</span>
+              <span class="text-[11px] font-semibold text-gold-300">Love</span>
+            </button>
+            <button
+              type="button"
+              onclick="lightSacredDiya(this, 'Harmony & Peace')"
+              class="sacred-diya-btn rounded-2xl p-3.5 bg-navy-950/75 border border-gold-500/35 flex flex-col items-center gap-1.5 hover:scale-105 active:scale-95"
+            >
+              <span class="sacred-diya-flame text-3xl">🪔</span>
+              <span class="text-[11px] font-semibold text-gold-300"
+                >Harmony</span
+              >
+            </button>
+            <button
+              type="button"
+              onclick="lightSacredDiya(this, 'Prosperity & Grace')"
+              class="sacred-diya-btn rounded-2xl p-3.5 bg-navy-950/75 border border-gold-500/35 flex flex-col items-center gap-1.5 hover:scale-105 active:scale-95"
+            >
+              <span class="sacred-diya-flame text-3xl">🪔</span>
+              <span class="text-[11px] font-semibold text-gold-300"
+                >Prosperity</span
+              >
+            </button>
+            <button
+              type="button"
+              onclick="lightSacredDiya(this, 'Endless Joy')"
+              class="sacred-diya-btn rounded-2xl p-3.5 bg-navy-950/75 border border-gold-500/35 flex flex-col items-center gap-1.5 hover:scale-105 active:scale-95"
+            >
+              <span class="sacred-diya-flame text-3xl">🪔</span>
+              <span class="text-[11px] font-semibold text-gold-300">Joy</span>
+            </button>
+            <button
+              type="button"
+              onclick="lightSacredDiya(this, 'Lifetime Togetherness')"
+              class="sacred-diya-btn col-span-2 sm:col-span-1 rounded-2xl p-3.5 bg-navy-950/75 border border-gold-500/35 flex flex-col items-center gap-1.5 hover:scale-105 active:scale-95"
+            >
+              <span class="sacred-diya-flame text-3xl">🪔</span>
+              <span class="text-[11px] font-semibold text-gold-300"
+                >Forever</span
+              >
+            </button>
+          </div>
+
+          <p id="diyaStatusText" class="text-xs text-gold-400 font-medium">
+            ✨ 1 of 5 Sacred Diyas illuminated — tap the remaining diyas!
+          </p>
+        </div>
+
+        <!-- Royal Guestbook & Live Wishes Wall -->
+        <div class="royal-card rounded-3xl p-6 sm:p-8 reveal reveal-up">
+          <div class="text-center mb-6">
+            <p
+              class="text-xs uppercase tracking-[0.32em] text-gold-400 font-semibold mb-2"
+            >
+              Royal Guestbook
+            </p>
+            <h3
+              class="font-royal text-2xl sm:text-3xl gold-shimmer font-bold mb-2"
+            >
+              Leave a Golden Wish
+            </h3>
+            <p class="text-xs sm:text-sm text-gold-300/80">
+              Pin your heartfelt blessing for Ankit Bhargava &amp; Kajol Shukla
+              on our celebration wall.
+            </p>
+          </div>
+
+          <form id="wishWallForm" class="max-w-2xl mx-auto space-y-3 mb-7">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input
+                id="wishSenderName"
+                type="text"
+                required
+                maxlength="40"
+                placeholder="Your Name"
+                class="px-4 py-2.5 rounded-xl bg-navy-950/90 border border-gold-500/35 text-gold-300 text-xs sm:text-sm focus:outline-none focus:border-gold-400"
+              />
+              <input
+                id="wishSenderMsg"
+                type="text"
+                required
+                maxlength="140"
+                placeholder="Write a warm wedding blessing..."
+                class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-navy-950/90 border border-gold-500/35 text-gold-300 text-xs sm:text-sm focus:outline-none focus:border-gold-400"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="
+                    fillQuickWish(
+                      'Wishing you both a lifetime of love, laughter & Shubh Ashirwad! 🪔✨',
+                    )
+                  "
+                  class="px-2.5 py-1 rounded-full bg-navy-950/80 border border-gold-500/30 text-[11px] text-gold-300/85 hover:border-gold-400 hover:text-gold-300 transition"
+                >
+                  + Shubh Ashirwad
+                </button>
+                <button
+                  type="button"
+                  onclick="
+                    fillQuickWish(
+                      'Two royal souls, one forever story! Congratulations #AnkitWedsKajol 💍💛',
+                    )
+                  "
+                  class="px-2.5 py-1 rounded-full bg-navy-950/80 border border-gold-500/30 text-[11px] text-gold-300/85 hover:border-gold-400 hover:text-gold-300 transition"
+                >
+                  + Best Jodi
+                </button>
+                <button
+                  type="button"
+                  onclick="
+                    fillQuickWish(
+                      'May Lord Ganesha bless your new journey with endless joy & harmony! 🙏🪷',
+                    )
+                  "
+                  class="px-2.5 py-1 rounded-full bg-navy-950/80 border border-gold-500/30 text-[11px] text-gold-300/85 hover:border-gold-400 hover:text-gold-300 transition"
+                >
+                  + Divine Blessings
+                </button>
+              </div>
+              <button
+                type="submit"
+                class="btn-royal-shine px-5 py-2 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-navy-950 text-xs font-bold uppercase tracking-wider hover:brightness-110 active:scale-95 transition"
+              >
+                Post Blessing ✨
+              </button>
+            </div>
+          </form>
+
+          <div
+            id="wishesWallGrid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"
+          ></div>
         </div>
       </section>
 
@@ -1738,6 +2436,54 @@
                 our families.”
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+         6B. ROYAL HOSPITALITY & CELEBRATION QUICK GUIDE
+         ======================================================= -->
+      <section id="guide" class="max-w-5xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 reveal reveal-up">
+          <div class="royal-card rounded-2xl p-5 text-center">
+            <div class="icon-float text-2xl mb-2">🍽️</div>
+            <h4 class="font-royal text-sm text-gold-300 font-bold mb-1">
+              Royal Vegetarian Feast
+            </h4>
+            <p class="text-xs text-gold-300/75 leading-relaxed">
+              Traditional celebratory sweets &amp; pure vegetarian royal dining
+              on both evenings.
+            </p>
+          </div>
+          <div class="royal-card rounded-2xl p-5 text-center">
+            <div class="icon-float text-2xl mb-2">📍</div>
+            <h4 class="font-royal text-sm text-gold-300 font-bold mb-1">
+              Aghapura Landmark
+            </h4>
+            <p class="text-xs text-gold-300/75 leading-relaxed">
+              Mathur Vaishya Bhawan, Darus Salam — easily reachable from central
+              Hyderabad.
+            </p>
+          </div>
+          <div
+            class="royal-card rounded-2xl p-5 text-center flex flex-col items-center justify-between"
+          >
+            <div>
+              <div class="icon-float text-2xl mb-2">💌</div>
+              <h4 class="font-royal text-sm text-gold-300 font-bold mb-1">
+                Share With Family
+              </h4>
+              <p class="text-xs text-gold-300/75 leading-relaxed mb-3">
+                Spread the joy! Share this royal invite link with loved ones.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="shareWeddingInvite()"
+              class="px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 text-xs font-semibold hover:bg-gold-500 hover:text-navy-950 transition active:scale-95"
+            >
+              <i class="fa-solid fa-share-nodes mr-1.5"></i>Share Invite
+            </button>
           </div>
         </div>
       </section>
@@ -2657,23 +3403,52 @@
         }
       }
 
+      let audioFadeTimer = null;
+
       function startBackgroundMusic() {
         if (!soundEnabled || bgMusicPlaying) return;
 
-        // If user uncommented custom MP3 audio element, play that instead
+        // Play downloaded MP3 track smoothly with fallback to WebAudio Raga Yaman
         const customAudio = document.getElementById("custom-music");
-        if (customAudio) {
-          customAudio.volume = 0.5;
+        if (customAudio && !customAudio.dataset.broken) {
+          if (audioFadeTimer) {
+            clearInterval(audioFadeTimer);
+            audioFadeTimer = null;
+          }
+          customAudio.volume = 0.02;
           customAudio
             .play()
             .then(() => {
               bgMusicPlaying = true;
               updateSoundUI();
+              audioFadeTimer = setInterval(() => {
+                if (!soundEnabled || customAudio.paused) {
+                  clearInterval(audioFadeTimer);
+                  audioFadeTimer = null;
+                  return;
+                }
+                if (customAudio.volume < 0.52) {
+                  customAudio.volume = Math.min(
+                    0.55,
+                    customAudio.volume + 0.04,
+                  );
+                } else {
+                  clearInterval(audioFadeTimer);
+                  audioFadeTimer = null;
+                }
+              }, 90);
             })
-            .catch(() => {});
+            .catch(() => {
+              startSynthBackgroundMusic();
+            });
           return;
         }
 
+        startSynthBackgroundMusic();
+      }
+
+      function startSynthBackgroundMusic() {
+        if (!soundEnabled || bgMusicPlaying) return;
         try {
           initAudio();
           if (!audioCtx || audioCtx.state === "suspended") return;
@@ -2753,6 +3528,10 @@
       }
 
       function stopBackgroundMusic() {
+        if (audioFadeTimer) {
+          clearInterval(audioFadeTimer);
+          audioFadeTimer = null;
+        }
         const customAudio = document.getElementById("custom-music");
         if (customAudio) {
           customAudio.pause();
@@ -2820,9 +3599,13 @@
         if (soundEnabled) {
           eqBars.classList.remove("eq-paused");
           soundLabel.textContent = "Music On";
+          if (bgMusicPlaying) {
+            soundToggleBtn.classList.add("music-active-glow");
+          }
         } else {
           eqBars.classList.add("eq-paused");
           soundLabel.textContent = "Music Off";
+          soundToggleBtn.classList.remove("music-active-glow");
         }
       }
 
@@ -3238,7 +4021,9 @@
         : null;
 
       const ambientParticles = [];
+      const shootingStars = [];
       const confettiParticles = [];
+      let animTick = 0;
 
       function resizeCanvases() {
         const w = window.innerWidth;
@@ -3255,26 +4040,41 @@
 
       function initAmbientParticles() {
         ambientParticles.length = 0;
-        const count = window.innerWidth < 640 ? 28 : 48;
+        const count = window.innerWidth < 640 ? 42 : 68;
+        const petalColors = ["#FF9F1C", "#D4AF37", "#C9184A", "#F3D58D"];
         for (let i = 0; i < count; i++) {
           const isPetal = i % 3 === 0;
           ambientParticles.push({
             x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight,
-            r: isPetal ? 3.5 + Math.random() * 3.5 : 1.5 + Math.random() * 2.5,
+            r: isPetal ? 3.5 + Math.random() * 4 : 1.4 + Math.random() * 2.6,
             vx: (Math.random() - 0.5) * 0.45,
             vy: isPetal
-              ? 0.35 + Math.random() * 0.55
-              : -(0.18 + Math.random() * 0.35),
-            alpha: 0.25 + Math.random() * 0.5,
+              ? 0.38 + Math.random() * 0.62
+              : -(0.18 + Math.random() * 0.4),
+            alpha: 0.25 + Math.random() * 0.55,
+            pulseSpeed: 0.02 + Math.random() * 0.035,
+            phase: Math.random() * Math.PI * 2,
             rot: Math.random() * Math.PI * 2,
-            vRot: (Math.random() - 0.5) * 0.03,
+            vRot: (Math.random() - 0.5) * 0.035,
             isPetal,
             color: isPetal
-              ? Math.random() > 0.5
-                ? "#FF9F1C"
-                : "#D4AF37"
+              ? petalColors[Math.floor(Math.random() * petalColors.length)]
               : "#F3D58D",
+          });
+        }
+      }
+
+      function maybeSpawnShootingStar() {
+        if (!ambientCanvas || shootingStars.length >= 2) return;
+        if (Math.random() < 0.012) {
+          shootingStars.push({
+            x: Math.random() * ambientCanvas.width * 0.8,
+            y: Math.random() * ambientCanvas.height * 0.4,
+            vx: 5.5 + Math.random() * 3.5,
+            vy: 2.2 + Math.random() * 2,
+            len: 48 + Math.random() * 45,
+            life: 1,
           });
         }
       }
@@ -3299,10 +4099,13 @@
       }
 
       function animateCanvases() {
+        animTick++;
         if (ambientCtx && ambientCanvas) {
           ambientCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+          maybeSpawnShootingStar();
+
           ambientParticles.forEach((p) => {
-            p.x += p.vx;
+            p.x += p.vx + Math.sin(animTick * 0.02 + p.phase) * 0.28;
             p.y += p.vy;
             p.rot += p.vRot;
 
@@ -3311,9 +4114,18 @@
             if (p.x > ambientCanvas.width + 12) p.x = -10;
             if (p.x < -12) p.x = ambientCanvas.width + 10;
 
+            const shimmerAlpha = p.isPetal
+              ? p.alpha
+              : p.alpha *
+                (0.55 + 0.45 * Math.sin(animTick * p.pulseSpeed + p.phase));
+
             ambientCtx.save();
-            ambientCtx.globalAlpha = p.alpha;
+            ambientCtx.globalAlpha = Math.max(0.1, shimmerAlpha);
             ambientCtx.fillStyle = p.color;
+            if (!p.isPetal) {
+              ambientCtx.shadowColor = "#F3D58D";
+              ambientCtx.shadowBlur = 8;
+            }
             ambientCtx.translate(p.x, p.y);
             ambientCtx.rotate(p.rot);
 
@@ -3322,8 +4134,8 @@
               ambientCtx.ellipse(
                 0,
                 0,
-                p.r * 1.4,
-                p.r * 0.75,
+                p.r * 1.45,
+                p.r * 0.78,
                 0,
                 0,
                 Math.PI * 2,
@@ -3336,6 +4148,33 @@
             }
             ambientCtx.restore();
           });
+
+          for (let i = shootingStars.length - 1; i >= 0; i--) {
+            const s = shootingStars[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.life -= 0.022;
+            if (s.life <= 0) {
+              shootingStars.splice(i, 1);
+              continue;
+            }
+            const grad = ambientCtx.createLinearGradient(
+              s.x,
+              s.y,
+              s.x - s.vx * 7,
+              s.y - s.vy * 7,
+            );
+            grad.addColorStop(0, `rgba(255, 248, 231, ${0.85 * s.life})`);
+            grad.addColorStop(1, "rgba(212, 175, 55, 0)");
+            ambientCtx.save();
+            ambientCtx.strokeStyle = grad;
+            ambientCtx.lineWidth = 2;
+            ambientCtx.beginPath();
+            ambientCtx.moveTo(s.x, s.y);
+            ambientCtx.lineTo(s.x - s.vx * 7, s.y - s.vy * 7);
+            ambientCtx.stroke();
+            ambientCtx.restore();
+          }
         }
 
         if (confettiCtx && confettiCanvas) {
@@ -3375,6 +4214,165 @@
         }
 
         requestAnimationFrame(animateCanvases);
+      }
+
+      /* =========================================================
+       11. ENGAGING RITUALS, SACRED DIYAS, WISHES WALL & SHARE
+       ========================================================= */
+      function selectRitualCard(btn, label) {
+        document
+          .querySelectorAll(".ritual-card")
+          .forEach((el) => el.classList.remove("active-ritual"));
+        if (btn) btn.classList.add("active-ritual");
+        playFestiveChime(false);
+        showToast(`✨ ${label}`);
+      }
+
+      function lightSacredDiya(btn, blessingName) {
+        if (!btn) return;
+        const wasLit = btn.classList.contains("lit");
+        btn.classList.add("lit");
+        playFestiveChime(false);
+
+        const rect = btn.getBoundingClientRect();
+        fireConfettiBurst(rect.left + rect.width / 2, rect.top + 10, 18);
+
+        const allDiyas = document.querySelectorAll(
+          "#diyaGrid .sacred-diya-btn",
+        );
+        const litCount = document.querySelectorAll(
+          "#diyaGrid .sacred-diya-btn.lit",
+        ).length;
+        const statusEl = document.getElementById("diyaStatusText");
+        if (statusEl) {
+          if (litCount >= allDiyas.length) {
+            statusEl.textContent =
+              "🪔 All 5 Sacred Diyas are glowing brightly! Shubh Ashirwad to Ankit & Kajol ✨";
+            if (!wasLit) {
+              playFestiveChime(true);
+              fireConfettiBurst(
+                window.innerWidth * 0.5,
+                window.innerHeight * 0.5,
+                55,
+              );
+            }
+          } else {
+            statusEl.textContent = `✨ ${litCount} of ${allDiyas.length} Sacred Diyas illuminated — tap the remaining diyas!`;
+          }
+        }
+        showToast(`🪔 Diya of ${blessingName} lit!`);
+      }
+
+      const WISHES_STORAGE_KEY = "ak_wedding_wishes_v1";
+      const defaultWishes = [
+        {
+          name: "Bhargava Family",
+          msg: "May your sacred union shine with lifelong love, grace, and togetherness. 🪔✨",
+        },
+        {
+          name: "Shukla Family",
+          msg: "Showering infinite Ashirwad for a blissful and joyous Shubh Vivah! 🙏💛",
+        },
+        {
+          name: "Team #AnkitWedsKajol",
+          msg: "Counting down to two unforgettable evenings of Sangeet, Baraat & Saat Phere! 🥁💍",
+        },
+      ];
+
+      function loadWishes() {
+        try {
+          const saved = localStorage.getItem(WISHES_STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return defaultWishes;
+      }
+
+      function renderWishesWall() {
+        const grid = document.getElementById("wishesWallGrid");
+        if (!grid) return;
+        const wishes = loadWishes();
+        grid.innerHTML = wishes
+          .slice(0, 9)
+          .map(
+            (w) => `
+            <div class="p-4 rounded-2xl bg-navy-950/75 border border-gold-500/30 hover:border-gold-400/70 transition">
+              <p class="text-xs text-gold-300/90 leading-relaxed mb-2.5">“${escapeHtml(w.msg)}”</p>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-gold-400">— ${escapeHtml(w.name)}</p>
+            </div>
+          `,
+          )
+          .join("");
+      }
+
+      function fillQuickWish(text) {
+        const input = document.getElementById("wishSenderMsg");
+        if (input) {
+          input.value = text;
+          input.focus();
+        }
+      }
+
+      const wishWallForm = document.getElementById("wishWallForm");
+      if (wishWallForm) {
+        wishWallForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nameEl = document.getElementById("wishSenderName");
+          const msgEl = document.getElementById("wishSenderMsg");
+          const name = (nameEl?.value || "").trim();
+          const msg = (msgEl?.value || "").trim();
+          if (!name || !msg) return;
+
+          const current = loadWishes();
+          current.unshift({ name, msg });
+          try {
+            localStorage.setItem(
+              WISHES_STORAGE_KEY,
+              JSON.stringify(current.slice(0, 20)),
+            );
+          } catch (err) {}
+
+          if (nameEl) nameEl.value = "";
+          if (msgEl) msgEl.value = "";
+          renderWishesWall();
+          playFestiveChime(true);
+          fireConfettiBurst(
+            window.innerWidth * 0.5,
+            window.innerHeight * 0.5,
+            45,
+          );
+          showToast(`✨ Thank you, ${name}! Your blessing is pinned!`);
+        });
+      }
+
+      renderWishesWall();
+
+      function shareWeddingInvite() {
+        const shareData = {
+          title: "Ankit Bhargava & Kajol Shukla • Royal Wedding Invitation",
+          text: "You are cordially invited to the Engagement (Feb 10, 2027) & Grand Wedding (Feb 11, 2027) of Ankit Bhargava & Kajol Shukla! #AnkitWedsKajol",
+          url: window.location.href,
+        };
+        if (navigator.share) {
+          navigator.share(shareData).catch(() => {});
+        } else {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = `${shareData.text} ${shareData.url}`;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            playFestiveChime(false);
+            showToast("Invitation link copied to share with family! 💌");
+          } catch (e) {
+            showToast("Share #AnkitWedsKajol with loved ones!");
+          }
+        }
       }
 
       window.addEventListener("resize", resizeCanvases);

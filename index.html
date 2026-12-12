@@ -3558,12 +3558,13 @@
         }
       }
 
+      const TARGET_AUDIO_VOLUME = 0.4;
       let audioFadeTimer = null;
 
       function startBackgroundMusic() {
         if (!soundEnabled || bgMusicPlaying) return;
 
-        // Play downloaded MP3 track smoothly with fallback to WebAudio Raga Yaman
+        // Play downloaded MP3 track smoothly at 40% volume with fallback to WebAudio Raga Yaman
         const customAudio = document.getElementById("custom-music");
         if (customAudio && !customAudio.dataset.broken) {
           if (audioFadeTimer) {
@@ -3582,16 +3583,17 @@
                   audioFadeTimer = null;
                   return;
                 }
-                if (customAudio.volume < 0.52) {
+                if (customAudio.volume < TARGET_AUDIO_VOLUME - 0.02) {
                   customAudio.volume = Math.min(
-                    0.55,
-                    customAudio.volume + 0.04,
+                    TARGET_AUDIO_VOLUME,
+                    customAudio.volume + 0.03,
                   );
                 } else {
+                  customAudio.volume = TARGET_AUDIO_VOLUME;
                   clearInterval(audioFadeTimer);
                   audioFadeTimer = null;
                 }
-              }, 90);
+              }, 85);
             })
             .catch(() => {
               startSynthBackgroundMusic();
@@ -3626,7 +3628,7 @@
 
             gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
             gain.gain.exponentialRampToValueAtTime(
-              0.028,
+              0.018,
               audioCtx.currentTime + 2.0,
             );
 
@@ -3651,7 +3653,7 @@
             osc.frequency.setValueAtTime(freq, now);
 
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.exponentialRampToValueAtTime(0.045, now + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.028, now + 0.06);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
 
             osc.connect(gain);
@@ -3730,7 +3732,7 @@
 
             gain.gain.setValueAtTime(0.001, now + idx * 0.09);
             gain.gain.exponentialRampToValueAtTime(
-              0.075,
+              0.04,
               now + idx * 0.09 + 0.04,
             );
             gain.gain.exponentialRampToValueAtTime(
@@ -3779,8 +3781,46 @@
         updateSoundUI();
       });
 
-      // Seamlessly start background music on the very first user interaction (browser autoplay policy)
+      /* =========================================================
+       1B. AUTOMATIC FULLSCREEN MODE ON OPEN (No Toggle UI)
+       ========================================================= */
+      let fullscreenAutoAttempted = false;
+
+      function isInFullscreen() {
+        return Boolean(
+          document.fullscreenElement ||
+            document.webkitFullscreenElement ||
+            document.msFullscreenElement,
+        );
+      }
+
+      function enterFullscreenMode() {
+        if (isInFullscreen() || fullscreenAutoAttempted) return;
+        const el = document.documentElement;
+        const req =
+          el.requestFullscreen ||
+          el.webkitRequestFullscreen ||
+          el.msRequestFullscreen;
+        if (!req) return;
+        try {
+          const res = req.call(el);
+          if (res && typeof res.then === "function") {
+            res
+              .then(() => {
+                fullscreenAutoAttempted = true;
+                window.removeEventListener("click", enterFullscreenMode);
+              })
+              .catch(() => {});
+          } else {
+            fullscreenAutoAttempted = true;
+            window.removeEventListener("click", enterFullscreenMode);
+          }
+        } catch (e) {}
+      }
+
+      // Seamlessly start background music & enter fullscreen as website opens
       function unlockAudioOnFirstGesture() {
+        enterFullscreenMode();
         if (!isDemoUnlocked) return;
         if (soundEnabled && !bgMusicPlaying) {
           initAudio();
@@ -3792,9 +3832,16 @@
       window.addEventListener("pointerdown", unlockAudioOnFirstGesture, {
         passive: true,
       });
+      window.addEventListener("click", enterFullscreenMode, {
+        passive: true,
+      });
       window.addEventListener("keydown", unlockAudioOnFirstGesture, {
         passive: true,
       });
+
+      // Attempt direct fullscreen immediately on load (and fallback on first tap/click if browser blocks pre-gesture fullscreen)
+      enterFullscreenMode();
+      window.addEventListener("DOMContentLoaded", enterFullscreenMode);
 
       /* =========================================================
        2. CUSTOM TOAST HELPER (No alert() used)
@@ -3844,6 +3891,7 @@
 
       if (openInviteBtn && curtainOverlay) {
         openInviteBtn.addEventListener("click", () => {
+          enterFullscreenMode();
           curtainOverlay.classList.add("opened");
           if (soundEnabled) {
             initAudio();

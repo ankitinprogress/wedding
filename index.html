@@ -3558,13 +3558,13 @@
         }
       }
 
-      const TARGET_AUDIO_VOLUME = 0.4;
+      const TARGET_AUDIO_VOLUME = 0.2;
       let audioFadeTimer = null;
 
       function startBackgroundMusic() {
         if (!soundEnabled || bgMusicPlaying) return;
 
-        // Play downloaded MP3 track smoothly at 40% volume with fallback to WebAudio Raga Yaman
+        // Play downloaded MP3 track smoothly at 20% volume with fallback to WebAudio Raga Yaman
         const customAudio = document.getElementById("custom-music");
         if (customAudio && !customAudio.dataset.broken) {
           if (audioFadeTimer) {
@@ -3583,10 +3583,10 @@
                   audioFadeTimer = null;
                   return;
                 }
-                if (customAudio.volume < TARGET_AUDIO_VOLUME - 0.02) {
+                if (customAudio.volume < TARGET_AUDIO_VOLUME - 0.01) {
                   customAudio.volume = Math.min(
                     TARGET_AUDIO_VOLUME,
-                    customAudio.volume + 0.03,
+                    customAudio.volume + 0.015,
                   );
                 } else {
                   customAudio.volume = TARGET_AUDIO_VOLUME;
@@ -3628,7 +3628,7 @@
 
             gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
             gain.gain.exponentialRampToValueAtTime(
-              0.018,
+              0.01,
               audioCtx.currentTime + 2.0,
             );
 
@@ -3653,7 +3653,7 @@
             osc.frequency.setValueAtTime(freq, now);
 
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.exponentialRampToValueAtTime(0.028, now + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.015, now + 0.06);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.6);
 
             osc.connect(gain);
@@ -3732,7 +3732,7 @@
 
             gain.gain.setValueAtTime(0.001, now + idx * 0.09);
             gain.gain.exponentialRampToValueAtTime(
-              0.04,
+              0.022,
               now + idx * 0.09 + 0.04,
             );
             gain.gain.exponentialRampToValueAtTime(

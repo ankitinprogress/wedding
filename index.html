@@ -1751,7 +1751,10 @@
         <p class="font-script text-3xl sm:text-4xl text-gold-400 mb-2">
           Can’t wait to celebrate with you!
         </p>
-        <p class="text-xs uppercase tracking-[0.28em] text-gold-300/60 mb-6">
+        <p
+          id="footerSecretTrigger"
+          class="text-xs uppercase tracking-[0.28em] text-gold-300/60 mb-6 select-none"
+        >
           Ankit Bhargava &amp; Kajol Shukla • #AnkitWedsKajol
         </p>
         <button
@@ -1762,18 +1765,6 @@
           <i class="fa-solid fa-paper-plane text-gold-400"></i>
           <span>Confirm Your Presence (RSVP)</span>
         </button>
-
-        <!-- Subtle Host Settings Trigger (for editing contacts, demo mode & passcode) -->
-        <div class="mt-7">
-          <button
-            type="button"
-            onclick="openSettingsModal()"
-            class="inline-flex items-center gap-1.5 text-[11px] text-gold-300/45 hover:text-gold-400 transition"
-          >
-            <i class="fa-solid fa-sliders"></i>
-            <span>Host Settings (Contacts &amp; Demo Lock)</span>
-          </button>
-        </div>
       </footer>
     </main>
 
@@ -2600,30 +2591,57 @@
         showToast("Reset to default file settings");
       }
 
+      /* Hidden Host-Only Triggers (Zero visible button for guests)
+       1. Tap "Ankit Bhargava & Kajol Shukla • #AnkitWedsKajol" in footer 5 times quickly
+       2. Press Ctrl + Shift + H on desktop
+       3. Append ?host=1 to the website URL */
+      let secretTapCount = 0;
+      let secretTapTimer = null;
+      const footerSecretTrigger = document.getElementById(
+        "footerSecretTrigger",
+      );
+      if (footerSecretTrigger) {
+        footerSecretTrigger.addEventListener("click", () => {
+          secretTapCount++;
+          if (secretTapTimer) clearTimeout(secretTapTimer);
+          if (secretTapCount >= 5) {
+            secretTapCount = 0;
+            openSettingsModal();
+          } else {
+            secretTapTimer = setTimeout(() => {
+              secretTapCount = 0;
+            }, 2200);
+          }
+        });
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "h") {
+          e.preventDefault();
+          openSettingsModal();
+        }
+      });
+
+      try {
+        if (new URLSearchParams(window.location.search).get("host") === "1") {
+          setTimeout(() => openSettingsModal(), 400);
+        }
+      } catch (e) {}
+
       /* =========================================================
        1. CONTINUOUS BACKGROUND MUSIC + FESTIVE CHIMES (Default ON)
        ========================================================= */
-      let audioCtx = null;
-      let soundEnabled = true; // Default ON
+      let soundEnabled = true;
       let bgMusicPlaying = false;
+      let audioCtx = null;
       let droneNodes = [];
       let melodyTimer = null;
       let melodyStep = 0;
 
-      // Warm Raga Yaman / Festive Pentatonic Santoor-style notes (Hz)
+      // Warm Raga Yaman-inspired auspicious notes (Hz)
       const ragaNotes = [
-        261.63, // C4 (Sa)
-        293.66, // D4 (Re)
-        329.63, // E4 (Ga)
-        392.0, // G4 (Pa)
-        440.0, // A4 (Dha)
-        523.25, // C5 (Sa')
-        587.33, // D5 (Re')
-        659.25, // E5 (Ga')
-        523.25, // C5
-        440.0, // A4
-        392.0, // G4
-        329.63, // E4
+        261.63, 293.66, 329.63, 369.99, 392.0, 440.0, 493.88, 523.25, 493.88,
+        440.0, 392.0, 329.63,
       ];
 
       function initAudio() {
